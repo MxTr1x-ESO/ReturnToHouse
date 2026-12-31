@@ -1,0 +1,37 @@
+AI is good at writing lua and xml... and even at looking up API calls (sometimes). 
+
+And it write jibberish code if left to it's own devices. Think of a stuborn intern that refuses to take hints even if hit with a clue-by-four. It also suffers from NIH syndrom - failing at code reuse even if it is in the API that is is developing against. And it can get stuck in a loop and confused. 
+
+The approach that has been working best for me is: 
+ - Work with it against a curated list of features in numbered Passes. 
+ - Ask it to help split the features/tweaks/fixes into Passes based on complexity. 
+ - Certain types of changes (renaming, moving things) introduce regeneration and regression risk.  Ask it to identify and avoid these.  Changes with this type of risk should be isolated and carefully reviewed. 
+ - Code regeneration can cause regressions - it needs to be able to see what I have.  GitHub is an easy answer. 
+
+Prompts for cleaning up when the Pass works... or resolving buggy code:
+- Please check against ESO's limited lua and xml implimentation. 
+- Is there any cleanup that you would recommend? 
+- Are there any refactors that you would recommend? 
+- Have a look at the functions in each file, should any be re-homed? 
+- Is there any consolidation that you would recommend?
+- If you include the xml files, does that change your answer?  (it tends exclude these from it's logic)
+- Are there any exposed ESO native API calls that will simplify the code? (careful: this one tends to break at least one thing.. maybe 'exposed' will fix it.)
+- Are there any other areas that could suffer from synchronzation problems? 
+
+This one helps a lot, but can introduce instability. 
+- Are there any calls in the native ESO API that would simplify the code?  What are the options? 
+
+When it is stuck and clearly looping and confused. 
+- Before fixing this, what makes this hard?  (or Why is this difficult?)
+- If there is something similar that works, you can ask it to compare the difficulty. 
+
+Every time a Pass is implemented, stop it from proceeding to the next to: 
+ - summarize what changed
+ - summarize what needs to be tested.  Also: Do I need to remove SavedVariables? Do I need to restart the game? 
+     Note: a script can be used to temporarily override a xml setting for testing purpose
+ - If you have feedback/requests during testing, you can put it ina future pass (or Pass #B)
+
+After a successful test, consider the following:
+ - does the per-release UAT plan need to be updated? 
+ - do the documents need to be updated?
+ - did the version number get bumped appropriately?  (when released)

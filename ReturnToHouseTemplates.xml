@@ -1,0 +1,79 @@
+<GuiXml>
+    <Controls>
+        <!-- Base 20x20 header icon button -->
+        <Button name="ReturnToHouseHeaderButtonTemplate" virtual="true" clickSound="Click">
+            <Dimensions x="20" y="20" />
+        </Button>
+
+        <!-- Reusable "+" Add Current House header button -->
+        <Button name="ReturnToHouseAddButtonTemplate" inherits="ReturnToHouseHeaderButtonTemplate" virtual="true">
+            <Textures
+                mouseOver="esoui/art/buttons/plus_over.dds"
+                pressed="esoui/art/buttons/plus_down.dds"
+            />
+            <Controls>
+                <Texture name="$(parent)Icon" textureFile="esoui/art/buttons/plus_up.dds" color="33FF33">
+                    <AnchorFill />
+                </Texture>
+            </Controls>
+            <OnClicked>
+                ReturnToHouse.OnAddHouseClicked()
+            </OnClicked>
+        </Button>
+
+        <!-- Reusable Gear Config header button -->
+        <Button name="ReturnToHouseConfigButtonTemplate" inherits="ReturnToHouseHeaderButtonTemplate" virtual="true">
+            <Textures
+                normal="esoui/art/chatwindow/chat_options_up.dds"
+                mouseOver="esoui/art/chatwindow/chat_options_over.dds"
+                pressed="esoui/art/chatwindow/chat_options_down.dds"
+            />
+            <OnClicked>
+                ReturnToHouse.OpenConfig()
+            </OnClicked>
+        </Button>
+
+        <!-- Reusable "X" Close header button -->
+        <Button name="ReturnToHouseCloseButtonTemplate" inherits="ReturnToHouseHeaderButtonTemplate" virtual="true">
+            <Textures
+                normal="esoui/art/buttons/closebutton_up.dds"
+                mouseOver="esoui/art/buttons/closebutton_mouseover.dds"
+                pressed="esoui/art/buttons/closebutton_down.dds"
+            />
+            <OnClicked>
+                ReturnToHouse.OnWindowCloseClicked(self:GetParent())
+            </OnClicked>
+        </Button>
+
+        <!-- Reusable Editor column header label -->
+        <Label name="ReturnToHouseEditHeaderLabelTemplate" font="ZoFontGameSmall" color="FFD700" horizontalAlignment="LEFT" hidden="true" virtual="true" />
+
+        <!-- Reusable compact footer button for tool windows -->
+        <Button name="ReturnToHouseFooterButtonTemplate" inherits="ZO_DefaultButton" font="ZoFontGameSmall" virtual="true">
+            <Dimensions y="26" />
+        </Button>
+
+        <!-- Shared window chrome for HUD, Edit, and Diagnostics frames -->
+        <TopLevelControl name="ReturnToHouseWindowTemplate" virtual="true">
+            <Controls>
+                <Backdrop name="$(parent)BG" inherits="ZO_DefaultBackdrop">
+                    <AnchorFill />
+                </Backdrop>
+                <Label name="$(parent)Title" font="ZoFontWinH4" color="FFD700" horizontalAlignment="LEFT">
+                    <Anchor point="TOPLEFT" relativePoint="TOPLEFT" offsetX="10" offsetY="8" />
+                </Label>
+                <Button name="$(parent)Close" inherits="ReturnToHouseCloseButtonTemplate">
+                    <Anchor point="TOPRIGHT" relativePoint="TOPRIGHT" offsetX="-8" offsetY="8" />
+                </Button>
+                <Button name="$(parent)Config" inherits="ReturnToHouseConfigButtonTemplate">
+                    <Anchor point="RIGHT" relativeTo="$(parent)Close" relativePoint="LEFT" offsetX="-4" />
+                </Button>
+                <Control name="$(parent)Scroll" inherits="ZO_ScrollContainer">
+                    <Anchor point="TOPLEFT" relativePoint="TOPLEFT" offsetX="8" offsetY="34" />
+                    <Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT" offsetX="-8" offsetY="-10" />
+                </Control>
+            </Controls>
+        </TopLevelControl>
+    </Controls>
+</GuiXml>
+

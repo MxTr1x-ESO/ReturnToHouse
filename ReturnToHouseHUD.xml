@@ -1,0 +1,47 @@
+<GuiXml>
+    <Controls>
+        <TopLevelControl name="ReturnToHouseHUD" inherits="ReturnToHouseWindowTemplate" movable="true" mouseEnabled="true" clampedToScreen="true">
+            <Dimensions x="235" y="120" />
+            <Anchor point="CENTER" relativeTo="GuiRoot" relativePoint="CENTER" />
+            <OnInitialized>
+                self:GetNamedChild("Title"):SetText("RtH")
+                self.layout = {
+                    minWidth            = 235,
+                    maxWidth            = 560,
+                    buttonHeight        = 32,
+                    spacing             = 2,
+                    buttonHorizontalPad = 16,
+                    topOffset           = 34,
+                    bottomPadding       = 10,
+                    minHeight           = 110,
+                    iconLeftPad         = 6,
+                    iconWidth           = 24,
+                    contentIconGap      = 8,
+                    contentEdgePad      = 10,
+                    contentRightPad     = -10,
+                    fallbackIcon        = "esoui/art/icons/poi/poi_group_house_owned.dds",
+                }
+            </OnInitialized>
+            <OnMoveStop>
+                ReturnToHouse.OnHUDMoveStop(self)
+            </OnMoveStop>
+            <Controls>
+                <Button name="$(parent)Edit" inherits="ReturnToHouseHeaderButtonTemplate">
+                    <Anchor point="RIGHT" relativeTo="$(parent)Config" relativePoint="LEFT" offsetX="-4" />
+                    <Textures
+                        normal="esoui/art/buttons/edit_up.dds"
+                        mouseOver="esoui/art/buttons/edit_over.dds"
+                        pressed="esoui/art/buttons/edit_down.dds"
+                    />
+                    <OnClicked>
+                        ReturnToHouse.ToggleEditWindow()
+                    </OnClicked>
+                </Button>
+                <Button name="$(parent)Add" inherits="ReturnToHouseAddButtonTemplate">
+                    <Anchor point="RIGHT" relativeTo="$(parent)Edit" relativePoint="LEFT" offsetX="-4" />
+                </Button>
+            </Controls>
+        </TopLevelControl>
+    </Controls>
+</GuiXml>
+

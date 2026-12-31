@@ -1,0 +1,135 @@
+<GuiXml>
+    <Controls>
+        <!-- Reusable 24x24 native chat-bubble Share button -->
+        <Button name="ReturnToHouseShareButtonTemplate" virtual="true" clickSound="Click">
+            <Dimensions x="24" y="24" />
+            <Textures
+                normal="esoui/art/chatwindow/chat_notification_up.dds"
+                mouseOver="esoui/art/chatwindow/chat_notification_over.dds"
+                pressed="esoui/art/chatwindow/chat_notification_down.dds"
+            />
+        </Button>
+
+        <!-- Shared read-only label with automatic truncated-text tooltip -->
+        <Label name="ReturnToHouseTruncatedLabelTemplate" level="2" font="ZoFontGameSmall" color="C5C29E" verticalAlignment="CENTER" horizontalAlignment="LEFT" maxLineCount="1" wrapMode="ELLIPSIS" mouseEnabled="true" virtual="true">
+            <OnInitialized>
+                ReturnToHouse.AttachTooltip(self, function()
+                    return self:WasTruncated() and self:GetText() or nil
+                end)
+            </OnInitialized>
+        </Label>
+
+        <!-- Clean teleport row for the HUD window -->
+        <Button name="ReturnToHouseHUDButtonTemplate" inherits="ZO_DefaultButton" virtual="true">
+            <Dimensions x="282" y="32" />
+            <Controls>
+                <Texture name="$(parent)Icon" level="2" hidden="true">
+                    <Dimensions x="24" y="24" />
+                    <Anchor point="LEFT" relativePoint="LEFT" offsetX="6" />
+                </Texture>
+                <Label name="$(parent)Hotkey" inherits="ReturnToHouseTruncatedLabelTemplate" horizontalAlignment="LEFT">
+                    <Dimensions x="68" y="24" />
+                    <Anchor point="LEFT" relativeTo="$(parent)Icon" relativePoint="RIGHT" offsetX="8" />
+                </Label>
+                <Button name="$(parent)Share" inherits="ReturnToHouseShareButtonTemplate" level="3">
+                    <Anchor point="RIGHT" relativePoint="RIGHT" offsetX="-6" />
+                </Button>
+                <Button name="$(parent)JumpOut" inherits="ZO_DefaultButton" level="3" font="ZoFontGameSmall" text="Out" hidden="true">
+                    <Dimensions x="36" y="22" />
+                    <Anchor point="RIGHT" relativePoint="RIGHT" offsetX="-6" />
+                </Button>
+                <Button name="$(parent)JumpIn" inherits="ZO_DefaultButton" level="3" font="ZoFontGameSmall" text="In" hidden="true">
+                    <Dimensions x="32" y="22" />
+                    <Anchor point="RIGHT" relativeTo="$(parent)JumpOut" relativePoint="LEFT" offsetX="-2" />
+                </Button>
+                <Label name="$(parent)Text" level="2" font="ZoFontGame" color="F0EDE6" verticalAlignment="CENTER" horizontalAlignment="LEFT" maxLineCount="1" wrapMode="ELLIPSIS">
+                    <Anchor point="LEFT" relativeTo="$(parent)Hotkey" relativePoint="RIGHT" offsetX="6" />
+                    <Anchor point="RIGHT" relativePoint="RIGHT" offsetX="-10" />
+                </Label>
+            </Controls>
+        </Button>
+
+        <!-- Dedicated management row for the standalone Edit window -->
+        <Control name="ReturnToHouseEditRowTemplate" mouseEnabled="true" virtual="true">
+            <Dimensions x="1020" y="34" />
+            <Controls>
+                <Button name="$(parent)BG" inherits="ZO_DefaultButton" mouseEnabled="false">
+                    <AnchorFill />
+                </Button>
+                <Texture name="$(parent)Icon" level="2">
+                    <Dimensions x="24" y="24" />
+                    <Anchor point="LEFT" relativePoint="LEFT" offsetX="6" />
+                </Texture>
+                <Button name="$(parent)Delete" level="2" clickSound="Click">
+                    <Dimensions x="20" y="20" />
+                    <Anchor point="RIGHT" relativePoint="RIGHT" offsetX="-8" />
+                    <Controls>
+                        <Texture name="$(parent)Icon" textureFile="esoui/art/buttons/decline_up.dds" color="FF3333">
+                            <AnchorFill />
+                        </Texture>
+                    </Controls>
+                </Button>
+                <Button name="$(parent)MoveDown" level="2" clickSound="Click">
+                    <Dimensions x="20" y="20" />
+                    <Anchor point="RIGHT" relativeTo="$(parent)Delete" relativePoint="LEFT" offsetX="-2" />
+                    <Textures
+                        normal="esoui/art/buttons/scrollbox_downarrow_up.dds"
+                        mouseOver="esoui/art/buttons/scrollbox_downarrow_over.dds"
+                        pressed="esoui/art/buttons/scrollbox_downarrow_down.dds"
+                    />
+                </Button>
+                <Button name="$(parent)MoveUp" level="2" clickSound="Click">
+                    <Dimensions x="20" y="20" />
+                    <Anchor point="RIGHT" relativeTo="$(parent)MoveDown" relativePoint="LEFT" offsetX="-2" />
+                    <Textures
+                        normal="esoui/art/buttons/scrollbox_uparrow_up.dds"
+                        mouseOver="esoui/art/buttons/scrollbox_uparrow_over.dds"
+                        pressed="esoui/art/buttons/scrollbox_uparrow_down.dds"
+                    />
+                </Button>
+                <Button name="$(parent)Share" inherits="ReturnToHouseShareButtonTemplate" level="2">
+                    <Anchor point="RIGHT" relativeTo="$(parent)MoveUp" relativePoint="LEFT" offsetX="-8" />
+                </Button>
+                <Label name="$(parent)Hotkey" inherits="ReturnToHouseTruncatedLabelTemplate">
+                    <Dimensions x="80" y="24" />
+                    <Anchor point="RIGHT" relativeTo="$(parent)Share" relativePoint="LEFT" offsetX="-8" />
+                </Label>
+                <Button name="$(parent)Slot" inherits="ZO_DefaultButton" level="2" font="ZoFontGameSmall" text="—">
+                    <Dimensions x="42" y="24" />
+                    <Anchor point="RIGHT" relativeTo="$(parent)Hotkey" relativePoint="LEFT" offsetX="-8" />
+                </Button>
+                <Button name="$(parent)ShowInHud" inherits="ZO_DefaultButton" level="2" font="ZoFontGameSmall" text="Show">
+                    <Dimensions x="52" y="24" />
+                    <Anchor point="RIGHT" relativeTo="$(parent)Slot" relativePoint="LEFT" offsetX="-8" />
+                </Button>
+                <Button name="$(parent)Arrival" inherits="ZO_DefaultButton" level="2" font="ZoFontGameSmall">
+                    <Dimensions x="58" y="24" />
+                    <Anchor point="RIGHT" relativeTo="$(parent)ShowInHud" relativePoint="LEFT" offsetX="-8" />
+                </Button>
+                <Label name="$(parent)Owner" inherits="ReturnToHouseTruncatedLabelTemplate">
+                    <Dimensions x="145" y="24" />
+                    <Anchor point="RIGHT" relativeTo="$(parent)Arrival" relativePoint="LEFT" offsetX="-8" />
+                </Label>
+                <Label name="$(parent)Zone" inherits="ReturnToHouseTruncatedLabelTemplate">
+                    <Dimensions x="130" y="24" />
+                    <Anchor point="RIGHT" relativeTo="$(parent)Owner" relativePoint="LEFT" offsetX="-8" />
+                </Label>
+                <Label name="$(parent)HouseName" inherits="ReturnToHouseTruncatedLabelTemplate" color="F0EDE6">
+                    <Dimensions x="165" y="24" />
+                    <Anchor point="RIGHT" relativeTo="$(parent)Zone" relativePoint="LEFT" offsetX="-8" />
+                </Label>
+                <EditBox name="$(parent)EditBox" inherits="ZO_DefaultEditForBackdrop" level="2" maxInputCharacters="60">
+                    <Dimensions y="24" />
+                    <Anchor point="LEFT" relativeTo="$(parent)Icon" relativePoint="RIGHT" offsetX="8" />
+                    <Anchor point="RIGHT" relativeTo="$(parent)HouseName" relativePoint="LEFT" offsetX="-8" />
+                    <Controls>
+                        <Backdrop name="$(parent)BG" inherits="ZO_EditBackdrop">
+                            <AnchorFill />
+                        </Backdrop>
+                    </Controls>
+                </EditBox>
+            </Controls>
+        </Control>
+    </Controls>
+</GuiXml>
+

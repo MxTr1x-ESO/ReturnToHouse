@@ -1,0 +1,60 @@
+[SIZE="4"][COLOR="Gold"][B]Return to House[/B][/COLOR][/SIZE]
+[B]Author:[/B] MxTr1x
+
+A lightweight, customizable HUD add-on ([B]RtH[/B]) for one-click teleportation to your saved player houses—your own homes, previewed houses, and other players' residences.
+
+[SIZE="3"][COLOR="Gold"][B]Features[/B][/COLOR][/SIZE]
+[LIST]
+[*][B]Compact Dynamic HUD:[/B] Displays your visible saved houses in a scrollable, dynamically sized [B]RtH[/B] HUD window centered on first load, with optional collectible icons, a dedicated [B][Key][/B] hotkey column to the left of the house name, an inline [B]Share[/B] chat-link button, and customizable hover tooltips (showing your custom nickname, official house name, zone, owner/preview status, arrival destination, and assigned hotkey). Opening [B]RtH[/B] via [B]/rth[/B] or your hotkey automatically activates mouse cursor mode.
+[*][B]One-Click Capture (+ or /rth add):[/B] Step inside any player house (yours, an unowned preview, or another player's home) and click the green [B]+[/B] icon or run [B]/rth add[/B] to bookmark it in [B]RtH[/B] immediately.
+[*][B]Direct Slash-Command Teleport (/rth <nickname>):[/B] Type [B]/rth <nickname>[/B] (or the first few letters of any saved house label) in chat to teleport directly to the first matching house in your [B]RtH[/B] Editor list—with [B]Tab[/B] autocomplete (once 1+ characters are typed) when [B]LibSlashCommander[/B] is installed.
+[*][B]Share Clickable House Links in Chat:[/B] Click the chat-bubble [B]Share[/B] icon on any row in the [B]RtH[/B] HUD or Editor to insert a clickable ESO house link directly into your chat input box (press [B]Enter[/B] to send).
+[*][B]Direct House Hotkeys (Slot 1 – Slot 10):[/B] Bind keys once under [B]Controls → Keybindings → Return to House[/B] (including [B]Toggle Return to House Window[/B], [B]Toggle Return to House Editor[/B], [B]Add Current House[/B], and [B]Hotkey Slots 1–10[/B]), then assign slots to individual houses in the [B]RtH[/B] Editor's [B]SLOT[/B] column. Keybindings dynamically display each assigned house's [B]Nickname[/B] in ESO's Controls menu and show [B][Key][/B] (or [B][unset][/B] if a slot is assigned without a key bound) in both the [B]RtH[/B] Editor and HUD.
+[*][B]RtH Editor:[/B] Click the [B]Pencil[/B] icon ([B]/rth editor[/B]) to manage your list across [B]Nickname[/B], [B]House Name[/B], [B]Zone[/B], [B]Owner[/B], [B]Arrival[/B], [B]HUD[/B], [B]Slot[/B], [B]Hotkey[/B], and [B]Link[/B] columns:
+  [LIST]
+  [*][B]Rename[/B] houses inline ([B]Enter[/B] to save, [B]Esc[/B] to cancel)—automatically sizes the Nickname column when opened to fit your longest nickname and scrolls to the start of the text
+  [*][B]Cycle Arrival Mode (In / Out / Both)[/B] for houses you own—when [B]Both[/B] is selected, inline [B]In[/B] and [B]Out[/B] buttons appear directly on that row in the [B]RtH[/B] HUD (clicking the house name itself teleports [B]Inside[/B])
+  [*][B]Show / Hide in HUD (Show / Hide)[/B] per house so you can keep houses organized in the [B]RtH[/B] Editor without cluttering the HUD
+  [*][B]Assign Hotkey Slot (— / 1–10) & View Live Key ([Key] / [unset])[/B] per house without affecting HUD order or visibility
+  [*][B]Share Link (Link)[/B] per house directly into the chat input box
+  [*][B]Reorder (▲ / ▼)[/B] your house list
+  [*][B]Remove (X)[/B] entries with a confirmation prompt
+  [*][B]Auto-Close on Movement or Zone Change:[/B] Automatically commits changes and closes the [B]RtH[/B] Editor when your character starts moving or teleports to another zone
+  [/LIST]
+[*][B]Context-Aware Autohide:[/B] Automatically hides the [B]RtH[/B] HUD during [B]Combat[/B], in [B]PvP Zones[/B] (Cyrodiil, Imperial City, Battlegrounds), in [B]12-player Trials[/B], and in [B]instanced Dungeons & Arenas[/B] (while staying visible inside player houses). Manually opening [B]RtH[/B] with [B]/rth[/B] or your keybind temporarily overrides autohide until the next combat or zone transition.
+[*][B]Settings Menu:[/B] Includes quick-action [B]Open HUD[/B], [B]Open Editor[/B], [B]Lock Windows[/B] / [B]Unlock Windows[/B], and [B]Recall Windows[/B] buttons plus [B]Window Appearance[/B], [B]Behavior[/B] (including [B]Show House Icons in HUD[/B], [B]Show Share Button in HUD[/B], [B]Show Hotkeys in HUD[/B], [B]Autohide[/B] options, and [B]Tooltip Delay (seconds)[/B]), and [B]Usage Notes[/B] sections under [B]Settings → Addons → Return to House[/B].
+[/LIST]
+
+[SIZE="3"][COLOR="Gold"][B]Slash Commands & Keybinds[/B][/COLOR][/SIZE]
+[LIST]
+[*][B]/rth[/B] or [B]/returntohouse[/B] — Toggle [B]RtH[/B] HUD visibility (activates cursor mode and temporarily overrides active autohide rules)
+[*][B]/rth <nickname>[/B] — Teleport directly to the first saved house matching the nickname or label (supports [B]Tab[/B] autocomplete after 1+ characters with [B]LibSlashCommander[/B])
+[*][B]/rth add[/B] — Add the current house to your [B]RtH[/B] list
+[*][B]/rth editor[/B] (or [B]/rth edit[/B]) — Open or close the [B]RtH[/B] Editor window
+[*][B]/rth config[/B] — Open the [B]RtH[/B] settings panel
+[*][B]/rth diagnostics[/B] (or [B]/rth info[/B]) — Open the copy-pasteable [B]RtH Diagnostics[/B] window with live action logging
+[*][B]/rth help[/B] — Display all available [B]RtH[/B] slash commands in chat
+[*][B]Keybinds (Controls → Keybindings → Return to House):[/B] [B]Toggle Return to House Window[/B], [B]Toggle Return to House Editor[/B], [B]Add Current House[/B], and [B]Hotkey Slot 1 – 10[/B] (dynamically named after each assigned house's Nickname)
+[/LIST]
+
+[SIZE="3"][COLOR="Gold"][B]Dependencies[/B][/COLOR][/SIZE]
+[LIST]
+[*][B]Required:[/B] [URL="https://esoui.com"]LibAddonMenu-2.0[/URL] (>= 43)
+[*][B]Optional:[/B] [URL="https://esoui.com"]LibSlashCommander[/URL] (enables native [B]Tab[/B] autocomplete in chat for [B]/rth[/B] subcommands and saved house nicknames)
+[/LIST]
+
+[SIZE="3"][COLOR="Gold"][B]Known Limitations[/B][/COLOR][/SIZE]
+[LIST]
+[*][B]Visitor Permissions Required for Other Players' Houses:[/B] Teleporting to another player's residence requires active visitor permission (or guild/primary-residence access) granted by that house's owner. If permissions are revoked or set to private, [B]RtH[/B] cannot override ESO's access restrictions.
+[*][B]Chat Link Sending Requires Pressing Enter:[/B] ZeniMax Online Studios (ZOS) allows add-ons to populate the chat input box with a message or link, but restricts sending messages automatically—you must press [B]Enter[/B] to send the link in chat.
+[*][B]Night's Den Exterior Teleport:[/B] Teleporting to the [B]outside[/B] of [B]Night's Den[/B] ([B]Out[/B]) is only permitted by the game server while the [B]Night Market[/B] event is active. Outside of the event, ESO displays [I]"You can't do that now."[/I] when attempting an exterior jump; click the house name or the [B]In[/B] button to teleport inside instead.
+[/LIST]
+
+[SIZE="3"][COLOR="Gold"][B]Reporting Bugs[/B][/COLOR][/SIZE]
+If you encounter an issue with [B]RtH[/B], please include:
+[LIST]
+[*][B]Diagnostic Output:[/B] Run [B]/rth diagnostics[/B] in chat, reproduce the issue while the window is open, click [B]Select All[/B], press [B]Ctrl+C[/B], and paste the output.
+[*][B]Full Lua Stack Trace:[/B] Copy the complete error message and stack trace (using [B]BugCatcher[/B], [B]BugEater[/B], or [I]Documents/Elder Scrolls Online/live/Logs/Errors.log[/I]).
+[*][B]Steps to Reproduce:[/B] What you were doing when the error happened (including the house name or ID if house-specific).
+[/LIST]
+

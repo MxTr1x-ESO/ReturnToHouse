@@ -1,0 +1,30 @@
+## Title: Return to House
+## Author: MxTr1x
+## Version: 1.0.0
+## AddOnVersion: 100
+## APIVersion: 101051
+## SavedVariables: ReturnToHouseSavedVars
+## DependsOn: LibAddonMenu-2.0>=43
+## OptionalDependsOn: LibSlashCommander
+
+ReturnToHouse.lua
+ReturnToHouseUtils.lua
+ReturnToHouseUI.lua
+ReturnToHouseSavedVars.lua
+ReturnToHouseRecord.lua
+ReturnToHouseList.lua
+ReturnToHouseHotkeys.lua
+ReturnToHouseTeleport.lua
+ReturnToHouseTemplates.xml
+ReturnToHouseRows.xml
+ReturnToHouseHUD.xml
+ReturnToHouseEdit.xml
+ReturnToHouseDiagnostics.xml
+ReturnToHouseHUD.lua
+ReturnToHouseEditRow.lua
+ReturnToHouseEdit.lua
+ReturnToHouseDiagnostics.lua
+ReturnToHouseSlashCmds.lua
+ReturnToHouseConfig.lua
+Bindings.xml
+
