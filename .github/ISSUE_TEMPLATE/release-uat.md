@@ -10,9 +10,18 @@ labels: testing
 - **ESO APIVersion:** 101051
 - **SavedVariables Reset Tested:** Yes / No
 
-## Pre-Test Setup (Fresh SavedVariables Baseline)
-1. Back up your existing `~/Documents/Elder Scrolls Online/live/SavedVariables/ReturnToHouse.lua` into `tests/work/ReturnToHouse.backup.lua` (which is gitignored).
-2. With ESO closed, delete `~/Documents/Elder Scrolls Online/live/SavedVariables/ReturnToHouse.lua` so the game starts with a clean first-time state.
+## Pre-Test Setup (Release Package & Fresh SavedVariables Baseline)
+1. Build the release archive from your repository root:
+   ```bash
+   ./tests/scripts/build-release.sh
+   ```
+2. With ESO closed, replace your installed add-on folder directly from the built `.zip` (verifying the exact release package) and reset `SavedVariables`:
+   ```bash
+   cp "$HOME/Documents/Elder Scrolls Online/live/SavedVariables/ReturnToHouse.lua" tests/work/ReturnToHouse.backup.lua 2>/dev/null || true
+   rm -f "$HOME/Documents/Elder Scrolls Online/live/SavedVariables/ReturnToHouse.lua"
+   rm -rf "$HOME/Documents/Elder Scrolls Online/live/AddOns/ReturnToHouse"
+   unzip -q tests/work/ReturnToHouse-1.0.0.zip -d "$HOME/Documents/Elder Scrolls Online/live/AddOns/"
+   ```
 
 ## Reference Houses, Zones & Keybindings Used in This Plan
 > The following houses, zones, nicknames, and keybindings are used in this test plan for the reasons noted below. If your account does not have access to one of these specific examples, substitute an equivalent house or zone in the same category.
