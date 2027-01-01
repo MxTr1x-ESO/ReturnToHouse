@@ -142,7 +142,7 @@ function RTH.GetEntryTooltip(entry)
 
     local badge = RTH.GetEntryHotkeyBadge(entry)
     if badge ~= "" and entry.hotkeySlot then
-        lines[#lines + 1] = string.format("Hotkey: Slot %d %s", entry.hotkeySlot, badge)
+        lines[#lines + 1] = string.format("Binding: Slot %d %s", entry.hotkeySlot, badge)
     end
 
     return table.concat(lines, "\n")

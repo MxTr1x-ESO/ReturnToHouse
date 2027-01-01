@@ -30,7 +30,7 @@
                 <!-- Column Headers (positioned dynamically above Row 1 cells) -->
                 <Label name="$(parent)HeaderName" inherits="ReturnToHouseEditHeaderLabelTemplate" text="NICKNAME" />
                 <Label name="$(parent)HeaderShare" inherits="ReturnToHouseEditHeaderLabelTemplate" text="LINK" />
-                <Label name="$(parent)HeaderHotkey" inherits="ReturnToHouseEditHeaderLabelTemplate" text="HOTKEY" />
+                <Label name="$(parent)HeaderHotkey" inherits="ReturnToHouseEditHeaderLabelTemplate" text="BINDING" />
                 <Label name="$(parent)HeaderSlot" inherits="ReturnToHouseEditHeaderLabelTemplate" text="SLOT" />
                 <Label name="$(parent)HeaderShowInHud" inherits="ReturnToHouseEditHeaderLabelTemplate" text="HUD" />
                 <Label name="$(parent)HeaderArrival" inherits="ReturnToHouseEditHeaderLabelTemplate" text="ARRIVAL" />

@@ -98,8 +98,8 @@
                     <Dimensions x="42" y="24" />
                     <Anchor point="RIGHT" relativeTo="$(parent)Hotkey" relativePoint="LEFT" offsetX="-8" />
                 </Button>
-                <Button name="$(parent)ShowInHud" inherits="ZO_DefaultButton" level="2" font="ZoFontGameSmall" text="Show">
-                    <Dimensions x="52" y="24" />
+                <Button name="$(parent)ShowInHud" inherits="ZO_DefaultButton" level="2" font="ZoFontGameSmall" text="Shown">
+                    <Dimensions x="62" y="24" />
                     <Anchor point="RIGHT" relativeTo="$(parent)Slot" relativePoint="LEFT" offsetX="-8" />
                 </Button>
                 <Button name="$(parent)Arrival" inherits="ZO_DefaultButton" level="2" font="ZoFontGameSmall">

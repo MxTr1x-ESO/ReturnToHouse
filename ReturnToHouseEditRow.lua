@@ -110,8 +110,8 @@ function RTH.InitializeEditRow(row)
         local entry = idx and RTH.sv.houses[idx]
         if not entry then return nil end
         return RTH.IsShownInHud(entry)
-            and "HUD Visibility: Shown (click to hide from HUD)"
-            or  "HUD Visibility: Hidden (click to show in HUD)"
+            and "HUD Visibility: Shown (click to hide this house in HUD)"
+            or  "HUD Visibility: Hidden (click to show this house in HUD)"
     end)
 
     if row.slotBtn then
@@ -129,12 +129,12 @@ function RTH.InitializeEditRow(row)
             local nextSlot = RTH.GetNextAvailableHotkeySlot(current)
             if current > 0 then
                 return nextSlot
-                    and string.format("Hotkey Slot %d (click for Slot %d)", current, nextSlot)
-                    or  string.format("Hotkey Slot %d (click to clear)", current)
+                    and string.format("Binding Slot %d (click for Slot %d)", current, nextSlot)
+                    or  string.format("Binding Slot %d (click to clear)", current)
             end
             return nextSlot
-                and string.format("Hotkey Slot: None (click to assign Slot %d)", nextSlot)
-                or  "Hotkey Slot: None (all slots assigned)"
+                and string.format("Binding Slot: None (click to assign Slot %d)", nextSlot)
+                or  "Binding Slot: None (all slots assigned)"
         end)
     end
 
@@ -145,7 +145,7 @@ function RTH.InitializeEditRow(row)
                 RTH.ShareHouseLink(RTH.sv.houses[idx])
             end
         end)
-        RTH.AttachTooltip(row.shareBtn, "Link House in Chat")
+        RTH.AttachTooltip(row.shareBtn, "Link in Chat")
     end
 
     local function MoveRow(delta)
@@ -230,7 +230,7 @@ function RTH.RefreshEditRow(row, index, rowWidth)
 
     if row.showInHudBtn then
         row.showInHudBtn:SetText("")
-        row.showInHudBtn:SetText(shownInHud and "Show" or "Hide")
+        row.showInHudBtn:SetText(shownInHud and "Shown" or "Hidden")
     end
 
     if row.slotBtn then

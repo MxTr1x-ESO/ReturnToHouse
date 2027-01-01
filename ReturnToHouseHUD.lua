@@ -5,6 +5,31 @@ local SCROLLBAR_GUTTER = 16
 
 local buttonPool
 local visibleHudHouses = {}
+local currentHotkeyColWidth = 0
+local measureBadgeLabel
+
+local function MeasureBadgeWidth(badge)
+    if not badge or badge == "" then return 0 end
+    if not measureBadgeLabel then
+        measureBadgeLabel = WINDOW_MANAGER:CreateControl("RTH_HUDMeasureBadgeLabel", GuiRoot, CT_LABEL)
+        measureBadgeLabel:SetHidden(true)
+        measureBadgeLabel:SetFont("ZoFontGameSmall")
+    end
+    measureBadgeLabel:SetText(badge)
+    return math.ceil(measureBadgeLabel:GetTextWidth()) + 6
+end
+
+local function ComputeMaxHotkeyColumnWidth(showHotkeys)
+    if not showHotkeys then return 0 end
+    local maxW = 0
+    for _, entry in ipairs(visibleHudHouses) do
+        local w = MeasureBadgeWidth(RTH.GetEntryHotkeyBadge(entry))
+        if w > maxW then
+            maxW = w
+        end
+    end
+    return maxW
+end
 
 --- Caches child references and wires up click/tooltip handlers on a pooled HUD button.
 --- @param btn Control
@@ -30,7 +55,7 @@ local function InitializeHUDButton(btn)
             RTH.DiagLog("HUD Share clicked (index=%s, target=%s)", tostring(idx), entry and RTH.GetEntryLabel(entry) or "nil")
             RTH.ShareHouseLink(entry)
         end)
-        RTH.AttachTooltip(btn.shareBtn, "Link House in Chat")
+        RTH.AttachTooltip(btn.shareBtn, "Link in Chat")
     end
 
     if btn.jumpInBtn then
@@ -40,7 +65,7 @@ local function InitializeHUDButton(btn)
             RTH.DiagLog("HUD JumpIn clicked (index=%s, target=%s)", tostring(idx), entry and RTH.GetEntryLabel(entry) or "nil")
             RTH.JumpToEntry(entry, false)
         end)
-        RTH.AttachTooltip(btn.jumpInBtn, "Teleport Inside")
+        RTH.AttachTooltip(btn.jumpInBtn, "Travel Inside")
     end
 
     if btn.jumpOutBtn then
@@ -50,7 +75,7 @@ local function InitializeHUDButton(btn)
             RTH.DiagLog("HUD JumpOut clicked (index=%s, target=%s)", tostring(idx), entry and RTH.GetEntryLabel(entry) or "nil")
             RTH.JumpToEntry(entry, true)
         end)
-        RTH.AttachTooltip(btn.jumpOutBtn, "Teleport Outside")
+        RTH.AttachTooltip(btn.jumpOutBtn, "Travel Outside")
     end
 
     RTH.AttachTooltip(btn, function()
@@ -86,14 +111,16 @@ local function ComputeRequiredHUDWidth()
         + (showIcons and (layout.iconLeftPad + layout.iconWidth + layout.contentIconGap) or layout.contentEdgePad)
         + ROW_BASE_PAD
 
+    currentHotkeyColWidth = ComputeMaxHotkeyColumnWidth(showHotkeys)
+
     return RTH.ComputeDynamicWindowWidth(
         "ZoFontGame",
         visibleHudHouses,
         RTH.GetEntryLabel,
         function(entry)
             local extra = 0
-            if showHotkeys and RTH.GetEntryHotkeyBadge(entry) ~= "" then
-                extra = extra + 68
+            if currentHotkeyColWidth > 0 then
+                extra = extra + currentHotkeyColWidth + 8
             end
             if showShare then
                 extra = extra + 28
@@ -143,9 +170,9 @@ function RTH.RefreshHUDButton(btn, index, rowWidth)
         local badge = showHotkeys and RTH.GetEntryHotkeyBadge(entry) or ""
         btn.hotkeyLabel:SetText(badge)
         btn.hotkeyLabel:SetHidden(badge == "")
-        if badge ~= "" then
+        if currentHotkeyColWidth > 0 then
             btn.hotkeyLabel:ClearAnchors()
-            btn.hotkeyLabel:SetWidth(math.ceil(btn.hotkeyLabel:GetTextWidth()) + 4)
+            btn.hotkeyLabel:SetWidth(currentHotkeyColWidth)
             if showIcons and btn.iconCtrl then
                 btn.hotkeyLabel:SetAnchor(LEFT, btn.iconCtrl, RIGHT, 8, 0)
             else
