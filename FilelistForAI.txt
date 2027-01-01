@@ -1,50 +1,5 @@
-Working around AI to github limititations.  
+Working around current AI to github limititations.  
 
-% git ls-files
-.gitattributes
-.github/ISSUE_TEMPLATE/bug-report.md
-.github/ISSUE_TEMPLATE/release-uat.md
-.gitignore
-ARCHITECTURE.md
-Bindings.xml
-DEV_GUIDE.md
-ESOUI.bbcode
-LICENSE
-NotesOnWorkingWithAI.txt
-README.md
-ReturnToHouse.lua
-ReturnToHouse.txt
-ReturnToHouseConfig.lua
-ReturnToHouseDiagnostics.lua
-ReturnToHouseDiagnostics.xml
-ReturnToHouseEdit.lua
-ReturnToHouseEdit.xml
-ReturnToHouseEditRow.lua
-ReturnToHouseHUD.lua
-ReturnToHouseHUD.xml
-ReturnToHouseHotkeys.lua
-ReturnToHouseList.lua
-ReturnToHouseRecord.lua
-ReturnToHouseRows.xml
-ReturnToHouseSavedVars.lua
-ReturnToHouseSlashCmds.lua
-ReturnToHouseTeleport.lua
-ReturnToHouseTemplates.xml
-ReturnToHouseUI.lua
-ReturnToHouseUtils.lua
-docs/images/rth-diagnostics-empty.png
-docs/images/rth-editor-3houses.png
-docs/images/rth-editor-4houses.png
-docs/images/rth-editor-5houses.png
-docs/images/rth-editor-first-load.png
-docs/images/rth-hud-first-load.png
-docs/images/rth-keybindings.png
-docs/images/rth-settings-part1.png
-docs/images/rth-settings-part2.png
-docs/images/rth-slash-autocomplete.png
-tests/fixtures/ReturnToHouse_first-load_one-acct_one-server.lua
-tests/scripts/prepare-sv.sh
-tests/scripts/sanitize-sv.sh
 % for x in $(git ls-files); do 
 echo "https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/"$x
 done
@@ -56,6 +11,7 @@ https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ARCHI
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/Bindings.xml
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/DEV_GUIDE.md
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ESOUI.bbcode
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/FilelistForAI.txt
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/LICENSE
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/NotesOnWorkingWithAI.txt
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/README.md
