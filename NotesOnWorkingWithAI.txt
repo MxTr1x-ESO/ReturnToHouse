@@ -35,3 +35,52 @@ After a successful test, consider the following:
  - does the per-release UAT plan need to be updated? 
  - do the documents need to be updated?
  - did the version number get bumped appropriately?  (when released)
+
+... git hub links ... so the AI can see the published code.  paste in groups of 10
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/Bindings.xml
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseDiagnostics.xml
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseEdit.xml
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseHUD.xml
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseRows.xml
+
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseTemplates.xml
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouse.lua
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseConfig.lua
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseDiagnostics.lua
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseEdit.lua
+
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseEditRow.lua
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseHotkeys.lua
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseHUD.lua
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseList.lua
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseRecord.lua
+
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseSavedVars.lua
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseSlashCmds.lua
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseTeleport.lua
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseUI.lua
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseUtils.lua
+
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouse.txt
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ARCHITECTURE.md
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/DEV_GUIDE.md
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/README.md
+
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-diagnostics-empty.png
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-editor-3houses.png
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-editor-4houses.png
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-editor-5houses.png
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-editor-first-load.png
+
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-hud-first-load.png
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-keybindings.png
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-settings-part1.png
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-settings-part2.png
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-slash-autocomplete.png
+
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/tests/fixtures/ReturnToHouse_first-load_one-acct_one-server.lua
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/tests/scripts/prepare-sv.sh
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/tests/scripts/sanitize-sv.sh
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/.github/ISSUE_TEMPLATE/bug-report.md
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/.github/ISSUE_TEMPLATE/release-uat.md
+.... 
