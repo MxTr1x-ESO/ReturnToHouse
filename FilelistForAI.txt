@@ -17,7 +17,6 @@ https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/Notes
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/README.md
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouse.lua
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouse.txt
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseConfig.lua
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseDiagnostics.lua
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseDiagnostics.xml
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseEdit.lua
@@ -30,6 +29,7 @@ https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/Retur
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseRecord.lua
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseRows.xml
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseSavedVars.lua
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseSettings.lua
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseSlashCmds.lua
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseTeleport.lua
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseTemplates.xml
@@ -48,4 +48,3 @@ https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/tests/fixtures/ReturnToHouse_first-load_one-acct_one-server.lua
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/tests/scripts/prepare-sv.sh
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/tests/scripts/sanitize-sv.sh
-%

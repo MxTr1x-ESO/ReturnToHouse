@@ -47,7 +47,7 @@ local function BuildIntroOptions()
     return {
         {
             type = "description",
-            text = "RtH provides a compact, customizable HUD for one-click teleportation to your owned homes, unowned previews, and other players' residences. Use the RtH Editor to customize nicknames, arrival destinations, hotkeys, and HUD visibility.",
+            text = "Return to House (RtH) is a lightweight add-on for saving and returning to houses you have visited — including your own homes, friend or guildmate residences, and unowned previews. Use the RtH Editor to set custom nicknames, arrival modes, keybindings, and HUD visibility.",
         },
         {
             type    = "button",
@@ -76,8 +76,8 @@ local function BuildIntroOptions()
             end,
             tooltip   = function()
                 return (RTH.sv and RTH.sv.locked)
-                    and "Unlocks both the RtH HUD and Editor windows so they can be repositioned."
-                    or  "Locks both the RtH HUD and Editor windows in place."
+                    and "Unlocks the RtH HUD, Editor, and Debug windows so they can be repositioned."
+                    or  "Locks the RtH HUD, Editor, and Debug windows in place."
             end,
             width     = "half",
             func      = function()
@@ -89,7 +89,7 @@ local function BuildIntroOptions()
             type      = "button",
             reference = ADDON_NAME .. "_RecallWindowsBtn",
             name      = "Recall Windows",
-            tooltip   = "Unlocks and moves both the RtH HUD and Editor windows back to the center of your screen.",
+            tooltip   = "Unlocks and moves the RtH HUD, Editor, and Debug windows back to the center of your screen.",
             width     = "half",
             func      = RTH.ResetWindowPosition,
         },
@@ -229,7 +229,7 @@ local function BuildUsageNotesOptions()
         },
         {
             type = "description",
-            text = "• Keybindings need to be configured under |cFFD700Controls → Keybindings → Return to House|r. They can be mapped to specific houses in the RtH Editor window.\n• Command line is available. Type |cFFD700/rth help|r in chat for details.",
+            text = "• Keybindings are configured under |cFFD700Controls → Keybindings → Return to House|r and assigned to houses in the RtH Editor.\n• Traveling |cFFD700Outside (Out)|r of a house requires access to the surrounding overland zone (ESO Plus or owning the chapter/DLC); otherwise ESO opens its native store prompt. Use |cFFD700Inside (In)|r to enter directly.\n• Slash commands are available — type |cFFD700/rth help|r in chat for details.",
         },
     }
 end
