@@ -12,6 +12,17 @@ local function GetMeasureLabel(fontName)
     return measureLabel
 end
 
+--- Measures the rendered pixel width of `text` in `fontName` using an unconstrained off-screen LabelControl.
+--- @param fontName string|nil
+--- @param text string|nil
+--- @return number
+function RTH.MeasureTextWidth(fontName, text)
+    if not text or text == "" then return 0 end
+    local label = GetMeasureLabel(fontName)
+    label:SetText(text)
+    return label:GetTextWidth()
+end
+
 --- Returns the scroll child container inside a window built from ReturnToHouseWindowTemplate.
 --- @param frame Control
 --- @return Control

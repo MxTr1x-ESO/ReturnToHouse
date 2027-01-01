@@ -6,17 +6,10 @@ local SCROLLBAR_GUTTER = 16
 local buttonPool
 local visibleHudHouses = {}
 local currentHotkeyColWidth = 0
-local measureBadgeLabel
 
 local function MeasureBadgeWidth(badge)
     if not badge or badge == "" then return 0 end
-    if not measureBadgeLabel then
-        measureBadgeLabel = WINDOW_MANAGER:CreateControl("RTH_HUDMeasureBadgeLabel", GuiRoot, CT_LABEL)
-        measureBadgeLabel:SetHidden(true)
-        measureBadgeLabel:SetFont("ZoFontGameSmall")
-    end
-    measureBadgeLabel:SetText(badge)
-    return math.ceil(measureBadgeLabel:GetTextWidth()) + 6
+    return math.ceil(RTH.MeasureTextWidth("ZoFontGameSmall", badge)) + 6
 end
 
 local function ComputeMaxHotkeyColumnWidth(showHotkeys)
