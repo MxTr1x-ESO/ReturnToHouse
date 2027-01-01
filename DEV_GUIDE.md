@@ -65,6 +65,8 @@
 ---
 
 ## 4. Debug & Maintenance Conventions
+- **Release UAT Checklist (`.github/ISSUE_TEMPLATE/release-uat.md`):**
+  - Keep the UAT checklist organized by in-game location/session flow (Overland → Capturing Houses → Editor & Keybindings → Travel & Autohide Matrix → Settings & Persistence) using the concrete **Reference Houses, Zones & Keybindings** table, and always verify slash commands with **`LibSlashCommander` disabled** (since it is an optional dependency).
 - **Live Debug Window (`ReturnToHouseDiagnostics.lua`):**
   - `/rth debug` (quiet aliases `/rth diagnostics`, `/rth diag`) opens the selectable multi-line **RtH Debug** `EditBox` window (`--- Live Debug Log ---`) for `Ctrl+C` bug reports; `/rth help` (quiet aliases `/rth info`, `/rth ?`) prints the command reference.
   - `RTH.DiagLog(...)` is a zero-overhead no-op while **RtH Debug** is hidden. Log new user-initiated actions and state transitions upfront so bug reports capture full context.
