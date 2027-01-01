@@ -102,4 +102,8 @@
 - **Localization String Table (`lang/en.lua`):** Extract inline UI labels, tooltips, chat messages, and Settings descriptions into `lang/en.lua` using `ZO_CreateStringId` / `GetString` (loaded first in `ReturnToHouse.txt`) so community translations can be added without modifying core logic.
 - **Centralized Mutation Dispatch (`RTH.NotifyDataChanged`):** Route house-list mutations (`AddCurrentHouse`, `RemoveHouseAt`, `SwapHouseEntries`, `CommitEditRow`, `CycleEntryHotkeySlot`) through a single `RTH.NotifyDataChanged(reason)` helper to synchronize HUD, Editor, Debug snapshot, and logs consistently.
 - **Data-Driven Window Registry (`ReturnToHouseUI.lua`):** Consolidate window position restoration, screen-bounds clamping, drag-stop persistence, and `Recall Windows` resets into a parameterized window registry (`{ frame, leftKey, topKey }`) inside `ReturnToHouseUI.lua` instead of separate per-window handlers in `ReturnToHouse.lua`.
+- **Module Consolidation Candidates (21 files → ~18 files):**
+  - Merge `ReturnToHouseRecord.lua` + `ReturnToHouseList.lua` into a single `ReturnToHouseHouses.lua` domain module (~280 lines combined).
+  - Merge `ReturnToHouseEditRow.lua` into `ReturnToHouseEdit.lua` so Editor row pooling and list lifecycle live together like `ReturnToHouseHUD.lua`.
+  - Fold `ReturnToHouseUtils.lua` (~75 lines) into `ReturnToHouseUI.lua`.
 
