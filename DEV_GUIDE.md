@@ -98,3 +98,8 @@
 - **Consolidate HUD Width Constants into `layout` (`ReturnToHouseHUD.lua` & `ReturnToHouseHUD.xml`):** Move local constants (`SCROLLBAR_GUTTER`, `ROW_BASE_PAD`, `shareBtn` width, `JumpIn`/`JumpOut` combined width) into `ReturnToHouseHUD.xml`'s `self.layout` table and `ReturnToHouseUI.lua`'s fallback layout.
 - **Deduplicate Collectible Unlock Check (`ReturnToHouseRecord.lua` & `ReturnToHouseList.lua`):** Extract a shared `RTH.IsHouseUnlocked(houseId)` helper in `ReturnToHouseList.lua` so `RTH.IsOwnHouse` and `ResolveCurrentHouseMetadata` share one `IsCollectibleUnlocked` check.
 
+### Architecture & Refactoring (`v1.1.0+`)
+- **Localization String Table (`lang/en.lua`):** Extract inline UI labels, tooltips, chat messages, and Settings descriptions into `lang/en.lua` using `ZO_CreateStringId` / `GetString` (loaded first in `ReturnToHouse.txt`) so community translations can be added without modifying core logic.
+- **Centralized Mutation Dispatch (`RTH.NotifyDataChanged`):** Route house-list mutations (`AddCurrentHouse`, `RemoveHouseAt`, `SwapHouseEntries`, `CommitEditRow`, `CycleEntryHotkeySlot`) through a single `RTH.NotifyDataChanged(reason)` helper to synchronize HUD, Editor, Debug snapshot, and logs consistently.
+- **Data-Driven Window Registry (`ReturnToHouseUI.lua`):** Consolidate window position restoration, screen-bounds clamping, drag-stop persistence, and `Recall Windows` resets into a parameterized window registry (`{ frame, leftKey, topKey }`) inside `ReturnToHouseUI.lua` instead of separate per-window handlers in `ReturnToHouse.lua`.
+
