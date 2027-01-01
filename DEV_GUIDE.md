@@ -88,7 +88,13 @@
 
 ---
 
-## 5. Planned Future Enhancements (`v1.1.0+`)
+## 5. Planned Future Enhancements & Post-Release Cleanup (`v1.0.1` / `v1.1.0+`)
+### Features (`v1.1.0+`)
 - **Pre-Jump Zone & Event Access Detection:** Check zone DLC collectible unlock (`GetZoneCollectibleId` / `IsCollectibleUnlocked`) and event-gated exterior access (e.g., Night's Den) before calling `RequestJumpToHouse(..., true)` so RtH can display a clear `[RTH]` chat message instead of ESO's Crown Store upsell prompt or generic error alert.
 - **Capture House from Chat Link:** Allow adding a house directly from an ESO chat housing link (e.g., `/rth add |H1:housing:71:@aurahna|h|h` and/or a right-click context menu option `"Add to Return to House"` on chat house links) without needing to zone into the house first.
+
+### Code Hygiene (`v1.0.1` / `v1.1.0`)
+- **Internal Naming Alignment (`Hotkey` / `Diagnostics` / `Config` → `Binding` / `Debug` / `Settings`):** Align internal function and file names (`ReturnToHouseDiagnostics.*`, `ReturnToHouseHotkeys.lua`, `RTH.OpenConfig`, `RTH.ToggleDiagnosticsWindow`) if desired—while keeping existing `SavedVariables` keys (`showHotkeyLabels`, `hotkeySlot`) unchanged (or migrating them cleanly via `MigrateSavedVars`) to preserve player data.
+- **Consolidate HUD Width Constants into `layout` (`ReturnToHouseHUD.lua` & `ReturnToHouseHUD.xml`):** Move local constants (`SCROLLBAR_GUTTER`, `ROW_BASE_PAD`, `shareBtn` width, `JumpIn`/`JumpOut` combined width) into `ReturnToHouseHUD.xml`'s `self.layout` table and `ReturnToHouseUI.lua`'s fallback layout.
+- **Deduplicate Collectible Unlock Check (`ReturnToHouseRecord.lua` & `ReturnToHouseList.lua`):** Extract a shared `RTH.IsHouseUnlocked(houseId)` helper in `ReturnToHouseList.lua` so `RTH.IsOwnHouse` and `ResolveCurrentHouseMetadata` share one `IsCollectibleUnlocked` check.
 
