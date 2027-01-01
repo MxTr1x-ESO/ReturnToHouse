@@ -25,6 +25,6 @@ ReturnToHouseEditRow.lua
 ReturnToHouseEdit.lua
 ReturnToHouseDiagnostics.lua
 ReturnToHouseSlashCmds.lua
-ReturnToHouseConfig.lua
+ReturnToHouseSettings.lua
 Bindings.xml
 

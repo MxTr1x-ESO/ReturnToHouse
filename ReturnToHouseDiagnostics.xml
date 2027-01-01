@@ -4,7 +4,7 @@
             <Dimensions x="560" y="380" />
             <Anchor point="CENTER" relativeTo="GuiRoot" relativePoint="CENTER" />
             <OnInitialized>
-                self:GetNamedChild("Title"):SetText("RtH Diagnostics")
+                self:GetNamedChild("Title"):SetText("RtH Debug")
                 local scroll = self:GetNamedChild("Scroll")
                 scroll:ClearAnchors()
                 scroll:SetAnchor(TOPLEFT, self, TOPLEFT, 10, 42)

@@ -176,7 +176,7 @@ local function BuildBehaviorOptions()
             RTH.RebuildHUD
         ),
         MakeBehaviorCheckbox(
-            "Show Hotkeys in HUD",
+            "Show Keybindings in HUD",
             "Displays the [Key] column to the left of house names in the RtH HUD window.",
             "showHotkeyLabels",
             RTH.RebuildHUD
@@ -188,7 +188,7 @@ local function BuildBehaviorOptions()
             OnAutohideChanged
         ),
         MakeBehaviorCheckbox(
-            "Autohide in PVP Zones",
+            "Autohide in PvP Zones",
             "Automatically hides the RtH HUD window in Cyrodiil, Imperial City, Battlegrounds, and other areas where teleporting is disabled.",
             "autohideInPvpZones",
             OnAutohideChanged
@@ -229,7 +229,7 @@ local function BuildUsageNotesOptions()
         },
         {
             type = "description",
-            text = "• Hotkeys need to be configured under |cFFD700Controls → Keybindings → Return to House|r. They can be mapped to specific houses in the RtH Editor window.\n• Command line is available. Type |cFFD700/rth help|r in chat for details.",
+            text = "• Keybindings need to be configured under |cFFD700Controls → Keybindings → Return to House|r. They can be mapped to specific houses in the RtH Editor window.\n• Command line is available. Type |cFFD700/rth help|r in chat for details.",
         },
     }
 end
@@ -272,6 +272,20 @@ function RTH.SetupSettingsMenu()
         BuildAppearanceOptions(),
         BuildBehaviorOptions(),
         BuildUsageNotesOptions(),
+        {
+            { type = "header", name = "Reporting Bugs" },
+            {
+                type = "description",
+                text = "Run |cFFD700/rth debug|r (or click below), reproduce the issue, click |cFFD700Select All|r, and press |cFFD700Ctrl+C|r to copy the log for GitHub or ESOUI.",
+            },
+            {
+                type = "button",
+                name = "Open Debug",
+                tooltip = "Opens the RtH Debug window.",
+                width = "half",
+                func = function() RTH.ToggleDiagnosticsWindow() end,
+            },
+        },
     }) do
         for _, opt in ipairs(section) do
             options[#options + 1] = opt

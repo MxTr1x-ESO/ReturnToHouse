@@ -66,7 +66,7 @@ function RTH.RefreshDiagnosticsWindow()
         and table.concat(logEntries, "\n")
         or  "(No events recorded yet — perform actions in RtH while this window is open.)"
 
-    outputBox:SetText(BuildSnapshotText() .. "\n\n--- Live Event Log ---\n" .. logBody)
+    outputBox:SetText(BuildSnapshotText() .. "\n\n--- Live Debug Log ---\n" .. logBody)
 end
 
 --- Appends a timestamped diagnostic message only while the Diagnostics window is open (zero overhead when closed).
@@ -111,14 +111,14 @@ local function EnsureDiagnosticsInitialized()
             outputBox:TakeFocus()
             outputBox:SelectAll()
         end)
-        RTH.AttachTooltip(selectBtn, "Highlights all diagnostic text (press Ctrl+C to copy)")
+        RTH.AttachTooltip(selectBtn, "Highlights all debug output (press Ctrl+C to copy)")
     end
 
     if refreshBtn then
         refreshBtn:SetHandler("OnClicked", function()
             RTH.RefreshDiagnosticsWindow()
         end)
-        RTH.AttachTooltip(refreshBtn, "Refreshes current zone, house, and window snapshot")
+        RTH.AttachTooltip(refreshBtn, "Refreshes current zone, house, and debug snapshot")
     end
 
     if clearBtn then
@@ -126,7 +126,7 @@ local function EnsureDiagnosticsInitialized()
             logEntries = {}
             RTH.RefreshDiagnosticsWindow()
         end)
-        RTH.AttachTooltip(clearBtn, "Clears the live event log")
+        RTH.AttachTooltip(clearBtn, "Clears the live debug log")
     end
 end
 

@@ -1,6 +1,6 @@
 local RTH = ReturnToHouse
 
-local SUBCOMMANDS = { "add", "editor", "config", "diagnostics", "help" }
+local SUBCOMMANDS = { "add", "editor", "settings", "debug", "help" }
 
 local function PrintSlashHelp()
     RTH.Log("FFD700", "Available slash commands:")
@@ -8,8 +8,8 @@ local function PrintSlashHelp()
     d("  |cFFD700/rth <nickname>|r — Teleport directly to the matching saved house")
     d("  |cFFD700/rth add|r — Add the current house to your list")
     d("  |cFFD700/rth editor|r — Open or close the RtH Editor window")
-    d("  |cFFD700/rth config|r — Open the RtH settings panel")
-    d("  |cFFD700/rth diagnostics|r — Open the copy-pasteable RtH Diagnostics window")
+    d("  |cFFD700/rth settings|r — Open the RtH settings panel")
+    d("  |cFFD700/rth debug|r — Open the copy-pasteable RtH Debug window")
     d("  |cFFD700/rth help|r — Show this command list")
 end
 
@@ -28,11 +28,11 @@ local function HandleSlashCommand(arg)
         RTH.AddCurrentHouse()
     elseif cmd == "edit" or cmd == "editor" then
         RTH.ToggleEditWindow()
-    elseif cmd == "config" then
+    elseif cmd == "settings" or cmd == "config" then
         RTH.OpenConfig()
-    elseif cmd == "diagnostics" or cmd == "info" then
+    elseif cmd == "debug" or cmd == "diagnostics" or cmd == "diag" then
         RTH.ToggleDiagnosticsWindow()
-    elseif cmd == "help" then
+    elseif cmd == "help" or cmd == "info" or cmd == "?" then
         PrintSlashHelp()
     else
         local match = RTH.FindHouseByQuery(trimmed)
