@@ -28,9 +28,12 @@
    - Keep `RETURNTOHOUSE_TOGGLE_WINDOW`, `RETURNTOHOUSE_TOGGLE_EDITOR`, `RETURNTOHOUSE_ADD_HOUSE`, and `RETURNTOHOUSE_HOTKEY_1` through `RETURNTOHOUSE_HOTKEY_10` unchanged so players' bound keys in `UserSettings.txt` never break across updates.
 3. **Store stable numeric `houseId` + `ownerName`:**
    - Never key saved entries by localized house names (`houseName`), which vary by client language (`en`, `de`, `fr`, `es`, `ru`, `jp`) and may be renamed by ZOS patches.
-4. **Live collectible & ownership resolution:**
-   - `RTH.GetEntryIcon(entry)` resolves live icons via `GetCollectibleIdForHouse` / `GetCollectibleInfo` (falling back to cached `entry.icon`).
+4. **Memory-only collectible & ownership resolution:**
+   - Do not persist derived `icon` or `isOwned` fields in `SavedVariables` (`NormalizeHouseEntries` strips them on load).
+   - `RTH.GetEntryIcon(entry)` resolves live icons via `GetCollectibleIdForHouse` / `GetCollectibleInfo` (falling back to `RTH.GetLayout().fallbackIcon`).
    - `RTH.IsOwnHouse(entry)` checks live `IsCollectibleUnlocked(collectibleId)` so previewed houses bought later automatically promote to owned (`You`) with `Arrival` controls enabled.
+5. **Persisted window coordinates:**
+   - All three windows save independent screen-clamped coordinates in `SavedVariables`: `hudLeft`/`hudTop`, `editorLeft`/`editorTop`, and `debugLeft`/`debugTop` (`nil` centers the window on load; **Recall Windows** resets all three to `CENTER`).
 
 ---
 
@@ -49,26 +52,33 @@
 - **Chat Links & Slash Autocomplete:**
   - ESO allows add-ons to insert links into the chat input box (`ZO_LinkHandler_InsertLink` / `StartChatInput`) but prohibits sending chat messages programmatically—players must press `Enter`.
   - `LibSlashCommander` delegates to `ZO_AutoComplete`'s fuzzy Levenshtein scorer; `ReturnToHouseSlashCmds.lua` intentionally pre-filters by case-insensitive prefix (`BuildAutocompleteResults`) and hides house names until 1+ characters are typed after `/rth `.
-- **Night's Den Exterior Teleport:**
+- **Controls Keybinding Display Strings (`ReturnToHouseHotkeys.lua`):**
+  - ESO loads `SI_BINDING_NAME_*` display strings into **Controls → Keybindings** only at client game launch; runtime updates via `SafeAddString` do not refresh the Controls list dynamically. Keep keybinding labels static (`"Toggle Return to House HUD"`, `"House in Slot 1"`..`"House in Slot 10"`).
+- **`ZO_ScrollContainer` Right Scrollbar Gutter (`ReturnToHouseHUD.lua`):**
+  - `ZO_ScrollContainer` reserves `~16px` on the right edge for its vertical scrollbar track even when hidden. Subtract `SCROLLBAR_GUTTER` (`16`) when computing HUD row width (`rowW`) so right-aligned buttons (`Link in Chat`) never clip underneath the scrollbar area.
+- **Reticle vs. UI Cursor Movement Events (`ReturnToHouseUtils.lua`):**
+  - `EVENT_NEW_MOVEMENT_IN_UI_MODE` only fires while `IsGameCameraUIModeActive()` is true. When a player exits a full-screen menu (such as Controls) with `Esc`, ESO returns directly to `hud` reticle mode—so `StartMovementClosePoll` pairs `EVENT_NEW_MOVEMENT_IN_UI_MODE` with a `100ms` `IsPlayerMoving()` check.
+- **Exterior (`Out`) Travel Zone & Event Restrictions:**
+  - Traveling **Outside** (`Out`) of a house requires access to the surrounding overland zone (ESO Plus or owning the chapter/DLC); without zone access, ESO intercepts the jump with its native store upsell prompt.
   - Exterior jumps (`Out`) to Night's Den only succeed on the server while the Night Market event is active; outside the event, ESO triggers its native `"You can't do that now."` alert.
 
 ---
 
-## 4. Diagnostics & Maintenance Conventions
-- **Live Diagnostics (`ReturnToHouseDiagnostics.lua`):**
-  - `/rth diagnostics` (alias `/rth info`) opens a selectable multi-line `EditBox` window for `Ctrl+C` bug reports.
-  - `RTH.DiagLog(...)` is a zero-overhead no-op while the Diagnostics window is hidden. Log new user-initiated actions and state transitions upfront so bug reports capture full context.
+## 4. Debug & Maintenance Conventions
+- **Live Debug Window (`ReturnToHouseDiagnostics.lua`):**
+  - `/rth debug` (quiet aliases `/rth diagnostics`, `/rth diag`) opens the selectable multi-line **RtH Debug** `EditBox` window (`--- Live Debug Log ---`) for `Ctrl+C` bug reports; `/rth help` (quiet aliases `/rth info`, `/rth ?`) prints the command reference.
+  - `RTH.DiagLog(...)` is a zero-overhead no-op while **RtH Debug** is hidden. Log new user-initiated actions and state transitions upfront so bug reports capture full context.
 - **Code Organization (`ARCHITECTURE.md`):**
-  - Keep modules single-responsibility and under ~250 lines (`Record` = single entry, `List` = collection + ESO metadata, `SavedVars` = schema/migration/clamping, `UI` = shared pools/layout/tooltips/windows, `Hotkeys` = slots + keybinds).
+  - Keep modules single-responsibility and under ~250 lines (`Record` = single entry, `List` = collection + ESO metadata, `SavedVars` = schema/migration/clamping, `UI` = shared pools/layout/tooltips/windows, `Hotkeys` = slots + keybinds, `Settings` = LibAddonMenu-2.0 panel).
 - **Collaboration, Pass Sizing & Regression Prevention:**
   - **Split work into small, single-theme passes (typically 2–4 files max per pass)** rather than bundling refactors, file renames, XML edits, and feature changes together. Large multi-file regenerations increase the risk of subtle variable/template drift or accidental regressions in untouched functions.
   - **Separate structural moves from behavior changes:** Keep file renames, function moves, and documentation/fixture updates in their own isolated passes so every diff is small and easy to review.
-  - **Prefer targeted diffs over full-file rewrites** when modifying existing files, copying untouched functions verbatim.
+  - **Use exact-match Python patch scripts + `git diff`** for targeted multi-file updates rather than regenerating full files from memory.
   - **Markdown formatting in chat:** When sharing Markdown files containing nested fences or checklists, wrap outer fences in 4 backticks (````text).
 
 ---
 
 ## 5. Planned Future Enhancements (`v1.1.0+`)
+- **Pre-Jump Zone & Event Access Detection:** Check zone DLC collectible unlock (`GetZoneCollectibleId` / `IsCollectibleUnlocked`) and event-gated exterior access (e.g., Night's Den) before calling `RequestJumpToHouse(..., true)` so RtH can display a clear `[RTH]` chat message instead of ESO's Crown Store upsell prompt or generic error alert.
 - **Capture House from Chat Link:** Allow adding a house directly from an ESO chat housing link (e.g., `/rth add |H1:housing:71:@aurahna|h|h` and/or a right-click context menu option `"Add to Return to House"` on chat house links) without needing to zone into the house first.
-- **Reporting Bugs Section in Settings (`ReturnToHouseConfig.lua`):** Add a compact **Reporting Bugs** section in the LibAddonMenu-2.0 Settings panel with brief instructions (capturing Lua stack traces and diagnostic logs) alongside an **`Open Diagnostics`** button (`RTH.OpenDiagnosticsWindow()`).
 
