@@ -1,7 +1,8 @@
 local RTH = ReturnToHouse
 local zoneNameCache = {}
+local collectibleMetaCache = {}
 
---- Resolves collectible ID, formatted name, and icon texture path for a given houseId.
+--- Resolves collectible ID, formatted name, and icon texture path for a given houseId (cached in memory for the session).
 --- @param houseId number|nil
 --- @return number|nil collectibleId
 --- @return string|nil collectibleName
@@ -10,13 +11,19 @@ function RTH.ResolveCollectibleMetadata(houseId)
     if not houseId or houseId <= 0 or not GetCollectibleIdForHouse or not GetCollectibleInfo then
         return nil, nil, nil
     end
+    local cached = collectibleMetaCache[houseId]
+    if cached ~= nil then
+        return cached.id, cached.name, cached.icon
+    end
     local collectibleId = GetCollectibleIdForHouse(houseId)
     if not collectibleId or collectibleId <= 0 then
+        collectibleMetaCache[houseId] = false
         return nil, nil, nil
     end
     local rawName, _, icon = GetCollectibleInfo(collectibleId)
     local formattedName = (rawName and rawName ~= "") and ZO_CachedStrFormat("<<C:1>>", rawName) or nil
     local resolvedIcon  = (icon and icon ~= "") and icon or nil
+    collectibleMetaCache[houseId] = { id = collectibleId, name = formattedName, icon = resolvedIcon }
     return collectibleId, formattedName, resolvedIcon
 end
 
