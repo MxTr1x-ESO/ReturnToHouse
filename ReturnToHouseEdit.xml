@@ -22,6 +22,9 @@
                     fallbackIcon        = "esoui/art/icons/poi/poi_group_house_owned.dds",
                 }
             </OnInitialized>
+            <OnMoveStop>
+                ReturnToHouse.OnEditMoveStop(self)
+            </OnMoveStop>
             <Controls>
                 <Button name="$(parent)Add" inherits="ReturnToHouseAddButtonTemplate">
                     <Anchor point="RIGHT" relativeTo="$(parent)Config" relativePoint="LEFT" offsetX="-4" />

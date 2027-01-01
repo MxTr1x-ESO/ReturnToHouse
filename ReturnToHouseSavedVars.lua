@@ -4,17 +4,15 @@ local RTH = ReturnToHouse
 --- @field houseId number
 --- @field houseName string
 --- @field nickname string
---- @field icon string
 --- @field ownerName string
---- @field isOwned boolean|nil
 --- @field showInHud boolean
 --- @field arrivalMode "in"|"out"|"both"
 --- @field hotkeySlot number|nil
 
 --- @class RTHSavedVars
 --- @field schemaVersion number
---- @field left number|nil
---- @field top number|nil
+--- @field hudLeft number|nil
+--- @field hudTop number|nil
 --- @field hidden boolean
 --- @field locked boolean
 --- @field bgAlpha number
@@ -35,8 +33,12 @@ local RTH = ReturnToHouse
 --- @type RTHSavedVars
 local DEFAULT_SAVED_VARS = {
     schemaVersion      = 1,
-    left               = nil,
-    top                = nil,
+    hudLeft            = nil,
+    hudTop             = nil,
+    editorLeft         = nil,
+    editorTop          = nil,
+    debugLeft          = nil,
+    debugTop           = nil,
     hidden             = false,
     locked             = false,
     bgAlpha            = 0.85,
@@ -83,7 +85,8 @@ local function NormalizeHouseEntries(sv)
             entry.ownerName   = (type(entry.ownerName) == "string") and entry.ownerName or ""
             entry.showInHud   = (entry.showInHud ~= false)
             entry.arrivalMode = RTH.IsValidArrivalMode(entry.arrivalMode) and entry.arrivalMode or "in"
-            entry.icon        = RTH.GetEntryIcon(entry)
+            entry.icon        = nil
+            entry.isOwned     = nil
 
             local slot = entry.hotkeySlot
             if type(slot) == "number" and slot >= 1 and slot <= RTH.MAX_HOTKEY_SLOTS and not usedSlots[slot] then
@@ -100,17 +103,26 @@ local function NormalizeHouseEntries(sv)
     sv.houses = validHouses
 end
 
---- Clamps saved HUD coordinates within GuiRoot bounds so monitor/resolution changes never strand the window off-screen.
+--- Clamps saved window coordinates within GuiRoot bounds so monitor/resolution changes never strand a window off-screen.
+--- @param frame Control|nil
+--- @param sv RTHSavedVars
+--- @param leftKey string
+--- @param topKey string
+function RTH.ClampFramePositionToScreen(frame, sv, leftKey, topKey)
+    if not frame or not sv or not sv[leftKey] or not sv[topKey] then return end
+    local rootW  = GuiRoot and GuiRoot:GetWidth() or 1920
+    local rootH  = GuiRoot and GuiRoot:GetHeight() or 1080
+    local frameW = frame:GetWidth() or 235
+    local frameH = frame:GetHeight() or 120
+
+    sv[leftKey] = zo_clamp(sv[leftKey], 0, math.max(0, rootW - frameW))
+    sv[topKey]  = zo_clamp(sv[topKey],  0, math.max(0, rootH - frameH))
+end
+
+--- Clamps saved HUD coordinates within GuiRoot bounds.
 --- @param sv RTHSavedVars
 function RTH.ClampHUDPositionToScreen(sv)
-    if not sv or not sv.left or not sv.top or not ReturnToHouseHUD then return end
-    local rootW = GuiRoot and GuiRoot:GetWidth() or 1920
-    local rootH = GuiRoot and GuiRoot:GetHeight() or 1080
-    local hudW  = ReturnToHouseHUD:GetWidth() or 235
-    local hudH  = ReturnToHouseHUD:GetHeight() or 120
-
-    sv.left = zo_clamp(sv.left, 0, math.max(0, rootW - hudW))
-    sv.top  = zo_clamp(sv.top,  0, math.max(0, rootH - hudH))
+    RTH.ClampFramePositionToScreen(ReturnToHouseHUD, sv, "hudLeft", "hudTop")
 end
 
 --- Loads, migrates, and normalizes account-wide SavedVariables for the active megaserver.

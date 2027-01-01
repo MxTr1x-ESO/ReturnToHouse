@@ -10,6 +10,9 @@
                 scroll:SetAnchor(TOPLEFT, self, TOPLEFT, 10, 42)
                 scroll:SetAnchor(BOTTOMRIGHT, self, BOTTOMRIGHT, -10, -42)
             </OnInitialized>
+            <OnMoveStop>
+                ReturnToHouse.OnDebugMoveStop(self)
+            </OnMoveStop>
             <Controls>
                 <Backdrop name="$(parent)TextBG" inherits="ZO_EditBackdrop">
                     <Anchor point="TOPLEFT" relativePoint="TOPLEFT" offsetX="10" offsetY="42" />

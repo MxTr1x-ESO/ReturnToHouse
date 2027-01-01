@@ -13,7 +13,7 @@ function RTH.IsValidArrivalMode(mode)
     return type(mode) == "string" and ARRIVAL_MODES[mode] ~= nil
 end
 
---- Resolves a house record's collectible icon dynamically, falling back to cached entry.icon or fallbackIcon.
+--- Resolves a house record's collectible icon dynamically at runtime.
 --- @param entry RTHHouseEntry|nil
 --- @return string
 function RTH.GetEntryIcon(entry)
@@ -21,15 +21,7 @@ function RTH.GetEntryIcon(entry)
     if not entry then return fallback end
 
     local _, _, liveIcon = RTH.ResolveCollectibleMetadata(entry.houseId)
-    if liveIcon then
-        entry.icon = liveIcon
-        return liveIcon
-    end
-
-    if entry.icon and entry.icon ~= "" then
-        return entry.icon
-    end
-    return fallback
+    return liveIcon or fallback
 end
 
 --- Returns true if the saved house record belongs to another player.
@@ -51,16 +43,9 @@ function RTH.IsOwnHouse(entry)
     end
     local collectibleId = RTH.ResolveCollectibleMetadata(entry.houseId)
     if collectibleId and IsCollectibleUnlocked then
-        local unlocked = IsCollectibleUnlocked(collectibleId) == true
-        if unlocked and entry.isOwned == false then
-            entry.isOwned = true
-        end
-        return unlocked
+        return IsCollectibleUnlocked(collectibleId) == true
     end
-    if entry.isOwned ~= nil then
-        return entry.isOwned == true
-    end
-    return true
+    return false
 end
 
 --- Returns true if the saved house record should be shown in the HUD window.
