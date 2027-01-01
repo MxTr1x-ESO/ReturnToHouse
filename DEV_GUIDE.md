@@ -65,6 +65,12 @@
 ---
 
 ## 4. Debug & Maintenance Conventions
+- **Pre-UAT Release Audits (Run Before Every Release UAT Pass):**
+  1. **Runtime Performance Audit:** Confirm zero idle `OnUpdate` timers, minimal event listeners, `ZO_ControlPool` reuse, singleton off-screen measure labels, session-cached static metadata (`zoneNameCache`, `collectibleMetaCache`), and zero-overhead `DiagLog` when **RtH Debug** is hidden.
+  2. **Global Namespace & Variable Leak Audit:** Confirm no accidental global variables exist across `*.lua` (`luac -p -l *.lua | grep SETGLOBAL` — only `ReturnToHouse` and the 4 XML keybind callbacks should appear).
+  3. **Manifest (`ReturnToHouse.txt`) & `Bindings.xml` Cross-Reference:** Confirm all `.lua`/`.xml` files are listed in dependency order, `## Version` matches `RTH.ADDON_VERSION`, and all 13 `Bindings.xml` `<Action>` IDs match `ReturnToHouseHotkeys.lua`.
+  4. **`SavedVariables` Defensive Nil & Duplicate-Slot Audit:** Confirm `NormalizeHouseEntries` guards nil fields, strips derived `icon`/`isOwned`, and deduplicates `hotkeySlot` entries without startup errors.
+  5. **Repository Hygiene & Stale Reference Audit:** Confirm `git ls-files` excludes temporary/OS artifacts and `git grep` shows zero stale references in code or docs (`README.md`, `ARCHITECTURE.md`, `DEV_GUIDE.md`, `ESOUI.bbcode`).
 - **Release UAT Checklist (`.github/ISSUE_TEMPLATE/release-uat.md`):**
   - Keep the UAT checklist organized by in-game location/session flow (Overland → Capturing Houses → Editor & Keybindings → Travel & Autohide Matrix → Settings & Persistence) using the concrete **Reference Houses, Zones & Keybindings** table, and always verify slash commands with **`LibSlashCommander` disabled** (since it is an optional dependency).
 - **Live Debug Window (`ReturnToHouseDiagnostics.lua`):**

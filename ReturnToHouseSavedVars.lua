@@ -13,6 +13,10 @@ local RTH = ReturnToHouse
 --- @field schemaVersion number
 --- @field hudLeft number|nil
 --- @field hudTop number|nil
+--- @field editorLeft number|nil
+--- @field editorTop number|nil
+--- @field debugLeft number|nil
+--- @field debugTop number|nil
 --- @field hidden boolean
 --- @field locked boolean
 --- @field bgAlpha number
@@ -55,12 +59,6 @@ local DEFAULT_SAVED_VARS = {
     autohideInTrials   = true,
     autohideInDungeons = true,
     houses             = {},
-}
-
-local VALID_ARRIVAL_MODES = {
-    ["in"]   = true,
-    ["out"]  = true,
-    ["both"] = true,
 }
 
 --- Runs non-destructive SavedVariables schema upgrades across future v1.x releases.
