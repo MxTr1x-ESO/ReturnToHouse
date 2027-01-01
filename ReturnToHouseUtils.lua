@@ -49,22 +49,29 @@ function RTH.InsertHouseChatLink(houseId, ownerName)
     end
 end
 
---- Unregisters the native movement-in-UI-mode close listener.
+--- Unregisters active movement-close listeners.
 function RTH.StopMovementClosePoll()
     EVENT_MANAGER:UnregisterForEvent(MOVEMENT_CLOSE_EVENT, EVENT_NEW_MOVEMENT_IN_UI_MODE)
+    EVENT_MANAGER:UnregisterForUpdate(MOVEMENT_CLOSE_EVENT)
 end
 
---- Closes `window` automatically via `onCloseFn` as soon as ESO fires EVENT_NEW_MOVEMENT_IN_UI_MODE.
+--- Closes `window` automatically via `onCloseFn` when the player moves in UI cursor mode or reticle mode.
 --- @param window Control
 --- @param onCloseFn fun()
 function RTH.StartMovementClosePoll(window, onCloseFn)
     RTH.StopMovementClosePoll()
-    EVENT_MANAGER:RegisterForEvent(MOVEMENT_CLOSE_EVENT, EVENT_NEW_MOVEMENT_IN_UI_MODE, function()
+    local function CheckAndClose()
         if not window or window:IsHidden() then
             RTH.StopMovementClosePoll()
             return
         end
         onCloseFn()
+    end
+    EVENT_MANAGER:RegisterForEvent(MOVEMENT_CLOSE_EVENT, EVENT_NEW_MOVEMENT_IN_UI_MODE, CheckAndClose)
+    EVENT_MANAGER:RegisterForUpdate(MOVEMENT_CLOSE_EVENT, 100, function()
+        if IsPlayerMoving and IsPlayerMoving() then
+            CheckAndClose()
+        end
     end)
 end
 

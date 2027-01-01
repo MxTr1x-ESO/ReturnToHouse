@@ -1,12 +1,12 @@
 local RTH = ReturnToHouse
 
 ZO_CreateStringId("SI_BINDING_CATEGORY_RETURNTOHOUSE",           "Return to House")
-ZO_CreateStringId("SI_BINDING_NAME_RETURNTOHOUSE_TOGGLE_WINDOW", "Toggle Return to House Window")
+ZO_CreateStringId("SI_BINDING_NAME_RETURNTOHOUSE_TOGGLE_WINDOW", "Toggle Return to House HUD")
 ZO_CreateStringId("SI_BINDING_NAME_RETURNTOHOUSE_TOGGLE_EDITOR", "Toggle Return to House Editor")
 ZO_CreateStringId("SI_BINDING_NAME_RETURNTOHOUSE_ADD_HOUSE",     "Add Current House")
 
 for slot = 1, RTH.MAX_HOTKEY_SLOTS do
-    ZO_CreateStringId("SI_BINDING_NAME_RETURNTOHOUSE_HOTKEY_" .. slot, string.format("Hotkey Slot %d", slot))
+    ZO_CreateStringId("SI_BINDING_NAME_RETURNTOHOUSE_HOTKEY_" .. slot, string.format("House in Slot %d", slot))
 end
 
 --- Returns a map of `[slotNumber] = entry` for all houses currently assigned a hotkey slot.
@@ -97,16 +97,8 @@ function RTH.GetEntryHotkeyBadge(entry)
     return "[unset]"
 end
 
---- Synchronizes ESO's Controls -> Keybindings labels with current hotkey slot assignments.
+--- Kept as a no-op compatibility stub (ESO loads Controls -> Keybindings strings at game launch).
 function RTH.RefreshKeybindingNames()
-    local assigned = RTH.GetAssignedHotkeySlots()
-    for slot = 1, RTH.MAX_HOTKEY_SLOTS do
-        local entry = assigned[slot]
-        local label = entry
-            and string.format("Hotkey Slot %d: %s", slot, RTH.GetEntryLabel(entry))
-            or  string.format("Hotkey Slot %d", slot)
-        SafeAddString(_G["SI_BINDING_NAME_RETURNTOHOUSE_HOTKEY_" .. slot], label, 1)
-    end
 end
 
 function ReturnToHouse_ToggleWindow()
@@ -129,7 +121,7 @@ function ReturnToHouse_JumpToHotkeySlot(slot)
     if not slot or slot < 1 or slot > RTH.MAX_HOTKEY_SLOTS then return end
     local entry = RTH.GetEntryForHotkeySlot(slot)
     if not entry then
-        RTH.Log("FFAA00", "Hotkey Slot %d is not assigned to any house.", slot)
+        RTH.Log("FFAA00", "House in Slot %d is not assigned to any house.", slot)
         return
     end
     RTH.JumpToEntry(entry)

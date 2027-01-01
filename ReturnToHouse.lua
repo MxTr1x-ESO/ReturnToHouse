@@ -65,7 +65,6 @@ function RTH.SetWindowHidden(hidden)
     RTH.sv.hidden = hidden
     if hidden then
         RTH.overrideAutohide = false
-        RTH.CloseEditWindow()
     end
     RTH.RefreshWindowVisibility()
 end

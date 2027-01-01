@@ -30,12 +30,12 @@ function RTH.GetCurrentEditRowWidth()
     return winW - layout.rowHorizontalPad
 end
 
-local function ComputeEditWidthForCurrentData(pool)
+local function ComputeEditWidthForCurrentData()
     local layout = ReturnToHouseEditWindow.layout
     return RTH.ComputeDynamicWindowWidth(
-        pool,
+        "ZoFontGameSmall",
         RTH.sv.houses,
-        function(firstRow) return firstRow.houseNameCtrl end,
+        RTH.GetEntryLabel,
         nil,
         EDIT_NON_TEXT_WIDTH,
         9,
@@ -91,7 +91,7 @@ function RTH.RebuildEditWindow(recalculateWidth)
     local count       = #RTH.sv.houses
 
     if recalculateWidth or not currentEditWidth then
-        currentEditWidth = ComputeEditWidthForCurrentData(pool)
+        currentEditWidth = ComputeEditWidthForCurrentData()
     end
 
     local rowWidth = RTH.GetCurrentEditRowWidth()
