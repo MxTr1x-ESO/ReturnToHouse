@@ -88,30 +88,8 @@
 
 ---
 
-## 5. Active Release Execution (`v1.0.0` — Pass 14)
-- **Pass 14A — End-to-End `v1.0.0-rc2` UAT Run:** Deploy `tests/work/ReturnToHouse-1.0.0.zip` cleanly into `AddOns/` with a fresh `SavedVariables` baseline and complete `.github/ISSUE_TEMPLATE/release-uat.md` (**Phases A–E** + **Edge-Case Matrix**).
-- **Pass 14B — ZOS PTS Verification:** Review upcoming ZOS PTS patch notes and test `ReturnToHouse` on PTS (verifying dual `## APIVersion` tags in `ReturnToHouse.txt` if applicable).
-- **Pass 14C — Final Release Screenshots:** Capture populated HUD and Editor screenshots, `docs/images/rth-hud-house-tooltip.png`, and a single combined scrolling capture of the Settings panel (`rth-settings.png` / `.pdf`).
-- **Pass 14D — Packaging, Minion Smoke Test & `v1.0.0` Launch:** Commit and tag `v1.0.0`, rebuild `ReturnToHouse-1.0.0.zip` via `./tests/scripts/build-release.sh`, smoke-test installation via **Minion**, and publish on **GitHub Releases** and **ESOUI** (`ESOUI.bbcode`).
-
----
-
-## 6. Planned Future Enhancements & Post-Release Cleanup (`v1.0.1` / `v1.1.0+`)
-### Features (`v1.1.0+`)
-- **Pre-Jump Zone & Event Access Detection:** Check zone DLC collectible unlock (`GetZoneCollectibleId` / `IsCollectibleUnlocked`) and event-gated exterior access (e.g., Night's Den) before calling `RequestJumpToHouse(..., true)` so RtH can display a clear `[RTH]` chat message instead of ESO's Crown Store upsell prompt or generic error alert.
-- **Capture House from Chat Link:** Allow adding a house directly from an ESO chat housing link (e.g., `/rth add |H1:housing:71:@aurahna|h|h` and/or a right-click context menu option `"Add to Return to House"` on chat house links) without needing to zone into the house first.
-
-### Code Hygiene (`v1.0.1` / `v1.1.0`)
-- **Internal Naming Alignment (`Hotkey` / `Diagnostics` / `Config` → `Binding` / `Debug` / `Settings`):** Align internal function and file names (`ReturnToHouseDiagnostics.*`, `ReturnToHouseHotkeys.lua`, `RTH.OpenConfig`, `RTH.ToggleDiagnosticsWindow`) if desired—while keeping existing `SavedVariables` keys (`showHotkeyLabels`, `hotkeySlot`) unchanged (or migrating them cleanly via `MigrateSavedVars`) to preserve player data.
-- **Consolidate HUD Width Constants into `layout` (`ReturnToHouseHUD.lua` & `ReturnToHouseHUD.xml`):** Move local constants (`SCROLLBAR_GUTTER`, `ROW_BASE_PAD`, `shareBtn` width, `JumpIn`/`JumpOut` combined width) into `ReturnToHouseHUD.xml`'s `self.layout` table and `ReturnToHouseUI.lua`'s fallback layout.
-- **Deduplicate Collectible Unlock Check (`ReturnToHouseRecord.lua` & `ReturnToHouseList.lua`):** Extract a shared `RTH.IsHouseUnlocked(houseId)` helper in `ReturnToHouseList.lua` so `RTH.IsOwnHouse` and `ResolveCurrentHouseMetadata` share one `IsCollectibleUnlocked` check.
-
-### Architecture & Refactoring (`v1.1.0+`)
-- **Localization String Table (`lang/en.lua`):** Extract inline UI labels, tooltips, chat messages, and Settings descriptions into `lang/en.lua` using `ZO_CreateStringId` / `GetString` (loaded first in `ReturnToHouse.txt`) so community translations can be added without modifying core logic.
-- **Centralized Mutation Dispatch (`RTH.NotifyDataChanged`):** Route house-list mutations (`AddCurrentHouse`, `RemoveHouseAt`, `SwapHouseEntries`, `CommitEditRow`, `CycleEntryHotkeySlot`) through a single `RTH.NotifyDataChanged(reason)` helper to synchronize HUD, Editor, Debug snapshot, and logs consistently.
-- **Data-Driven Window Registry (`ReturnToHouseUI.lua`):** Consolidate window position restoration, screen-bounds clamping, drag-stop persistence, and `Recall Windows` resets into a parameterized window registry (`{ frame, leftKey, topKey }`) inside `ReturnToHouseUI.lua` instead of separate per-window handlers in `ReturnToHouse.lua`.
-- **Module Consolidation Candidates (21 files → ~18 files):**
-  - Merge `ReturnToHouseRecord.lua` + `ReturnToHouseList.lua` into a single `ReturnToHouseHouses.lua` domain module (~280 lines combined).
-  - Merge `ReturnToHouseEditRow.lua` into `ReturnToHouseEdit.lua` so Editor row pooling and list lifecycle live together like `ReturnToHouseHUD.lua`.
-  - Fold `ReturnToHouseUtils.lua` (~75 lines) into `ReturnToHouseUI.lua`.
-
+## 5. Issue Tracking & Release Backlog
+- **Single Source of Truth:** All pre-release audits, UAT checklists, bugs, post-release cleanup, and feature requests are tracked in **GitHub Issues** (`https://github.com/MxTr1x-ESO/ReturnToHouse/issues`).
+- **Milestones & Labels:**
+  - **`v1.0.0` Milestone:** Pre-release audits, UAT (`#4`), PTS verification, final screenshots, and Minion/ESOUI launch tasks.
+  - **Un-milestoned Issues:** Post-release cleanup (`cleanup`), structural refactoring, and feature enhancements (`enhancement`) queued for `v1.0.1` / `v1.1.0+`.
