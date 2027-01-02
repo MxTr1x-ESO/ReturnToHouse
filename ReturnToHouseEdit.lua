@@ -244,8 +244,8 @@ function RTH.RefreshEditRow(row, index, rowWidth)
         row.hotkeyLabel:SetText(RTH.GetEntryBindingBadge(entry))
     end
 
-    row.moveUpBtn:SetEnabled(index > 1)
-    row.moveDownBtn:SetEnabled(index < #RTH.sv.houses)
+    row.moveUpBtn:SetHidden(index <= 1)
+    row.moveDownBtn:SetHidden(index >= #RTH.sv.houses)
 end
 
 local EDIT_NON_TEXT_WIDTH = 915
