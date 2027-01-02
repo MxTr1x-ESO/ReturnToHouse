@@ -8,11 +8,9 @@
 ## OptionalDependsOn: LibSlashCommander
 
 ReturnToHouse.lua
-ReturnToHouseUtils.lua
 ReturnToHouseUI.lua
 ReturnToHouseSavedVars.lua
-ReturnToHouseRecord.lua
-ReturnToHouseList.lua
+ReturnToHouseHouses.lua
 ReturnToHouseHotkeys.lua
 ReturnToHouseTeleport.lua
 ReturnToHouseTemplates.xml
@@ -21,7 +19,6 @@ ReturnToHouseHUD.xml
 ReturnToHouseEdit.xml
 ReturnToHouseDiagnostics.xml
 ReturnToHouseHUD.lua
-ReturnToHouseEditRow.lua
 ReturnToHouseEdit.lua
 ReturnToHouseDiagnostics.lua
 ReturnToHouseSlashCmds.lua
