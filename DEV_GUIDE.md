@@ -25,7 +25,7 @@
    - In `ReturnToHouseSavedVars.lua`, keep `ZO_SavedVars:NewAccountWide("ReturnToHouseSavedVars", 1, ...)` permanently at `1`. Changing it wipes player saved data back to defaults.
    - Use `schemaVersion` inside `DEFAULT_SAVED_VARS` + `MigrateSavedVars(sv)` for non-destructive future upgrades.
 2. **Never rename `Bindings.xml` `<Action>` IDs:**
-   - Keep `RETURNTOHOUSE_TOGGLE_WINDOW`, `RETURNTOHOUSE_TOGGLE_EDITOR`, `RETURNTOHOUSE_ADD_HOUSE`, and `RETURNTOHOUSE_HOTKEY_1` through `RETURNTOHOUSE_HOTKEY_10` unchanged so players' bound keys in `UserSettings.txt` never break across updates.
+   - Keep `RETURNTOHOUSE_TOGGLE_WINDOW`, `RETURNTOHOUSE_TOGGLE_EDITOR`, `RETURNTOHOUSE_ADD_HOUSE`, and `RETURNTOHOUSE_BINDING_1` through `RETURNTOHOUSE_BINDING_10` unchanged so players' bound keys in `UserSettings.txt` never break across updates.
 3. **Store stable numeric `houseId` + `ownerName`:**
    - Never key saved entries by localized house names (`houseName`), which vary by client language (`en`, `de`, `fr`, `es`, `ru`, `jp`) and may be renamed by ZOS patches.
 4. **Memory-only collectible & ownership resolution:**
@@ -52,7 +52,7 @@
 - **Chat Links & Slash Autocomplete:**
   - ESO allows add-ons to insert links into the chat input box (`ZO_LinkHandler_InsertLink` / `StartChatInput`) but prohibits sending chat messages programmatically—players must press `Enter`.
   - `LibSlashCommander` delegates to `ZO_AutoComplete`'s fuzzy Levenshtein scorer; `ReturnToHouseSlashCmds.lua` intentionally pre-filters by case-insensitive prefix (`BuildAutocompleteResults`) and hides house names until 1+ characters are typed after `/rth `.
-- **Controls Keybinding Display Strings (`ReturnToHouseHotkeys.lua`):**
+- **Controls Keybinding Display Strings (`ReturnToHouseBindings.lua`):**
   - ESO loads `SI_BINDING_NAME_*` display strings into **Controls → Keybindings** only at client game launch; runtime updates via `SafeAddString` do not refresh the Controls list dynamically. Keep keybinding labels static (`"Toggle Return to House HUD"`, `"House in Slot 1"`..`"House in Slot 10"`).
 - **`ZO_ScrollContainer` Right Scrollbar Gutter (`ReturnToHouseHUD.lua`):**
   - `ZO_ScrollContainer` reserves `~16px` on the right edge for its vertical scrollbar track even when hidden. Subtract `SCROLLBAR_GUTTER` (`16`) when computing HUD row width (`rowW`) so right-aligned buttons (`Link in Chat`) never clip underneath the scrollbar area.
@@ -66,18 +66,18 @@
 
 ## 4. Debug & Maintenance Conventions
 - **Pre-UAT Release Audits (Run Before Every Release UAT Pass):**
-  1. **Runtime Performance Audit:** Confirm zero idle `OnUpdate` timers, minimal event listeners, `ZO_ControlPool` reuse, singleton off-screen measure labels, session-cached static metadata (`zoneNameCache`, `collectibleMetaCache`), and zero-overhead `DiagLog` when **RtH Debug** is hidden.
+  1. **Runtime Performance Audit:** Confirm zero idle `OnUpdate` timers, minimal event listeners, `ZO_ControlPool` reuse, singleton off-screen measure labels, session-cached static metadata (`zoneNameCache`, `collectibleMetaCache`), and zero-overhead `DebugLog` when **RtH Debug** is hidden.
   2. **Global Namespace & Variable Leak Audit:** Confirm no accidental global variables exist across `*.lua` (`luac -p -l *.lua | grep SETGLOBAL` — only `ReturnToHouse` and the 4 XML keybind callbacks should appear).
-  3. **Manifest (`ReturnToHouse.txt`) & `Bindings.xml` Cross-Reference:** Confirm all `.lua`/`.xml` files are listed in dependency order, `## Version` matches `RTH.ADDON_VERSION`, and all 13 `Bindings.xml` `<Action>` IDs match `ReturnToHouseHotkeys.lua`.
-  4. **`SavedVariables` Defensive Nil & Duplicate-Slot Audit:** Confirm `NormalizeHouseEntries` guards nil fields, strips derived `icon`/`isOwned`, and deduplicates `hotkeySlot` entries without startup errors.
+  3. **Manifest (`ReturnToHouse.txt`) & `Bindings.xml` Cross-Reference:** Confirm all `.lua`/`.xml` files are listed in dependency order, `## Version` matches `RTH.ADDON_VERSION`, and all 13 `Bindings.xml` `<Action>` IDs match `ReturnToHouseBindings.lua`.
+  4. **`SavedVariables` Defensive Nil & Duplicate-Slot Audit:** Confirm `NormalizeHouseEntries` guards nil fields, strips derived `icon`/`isOwned`, and deduplicates `bindingSlot` entries without startup errors.
   5. **Repository Hygiene & Stale Reference Audit:** Confirm `git ls-files` excludes temporary/OS artifacts and `git grep` shows zero stale references in code or docs (`README.md`, `ARCHITECTURE.md`, `DEV_GUIDE.md`, `ESOUI.bbcode`).
   6. **ESOUI Compatibility Audit:** Confirm `ESOUI.bbcode` uses valid BBCode tags (`[SIZE]`, `[COLOR]`, `[B]`, `[I]`, `[LIST]`, `[*]`, `[URL]`, `[HR]`), gallery screenshots are under ESOUI's size limit (`<= 2 MB`), and `## Title` / `## Version` / `## DependsOn` match the ESOUI listing.
   7. **Minion Compatibility Audit:** Confirm the release archive (`tests/scripts/build-release.sh`) extracts to a single top-level `ReturnToHouse/` directory containing `ReturnToHouse/ReturnToHouse.txt`, keeps `## Version` and `## AddOnVersion` aligned, matches `## SavedVariables: ReturnToHouseSavedVars` with `ZO_SavedVars:NewAccountWide`, uses lowercase `esoui/art/...` paths, and excludes `.git/`, `.github/`, `docs/`, `tests/`, `ESOUI.bbcode`, `.DS_Store`, and `__MACOSX`.
 - **Release UAT Checklist (`.github/ISSUE_TEMPLATE/release-uat.md`):**
   - Keep the UAT checklist organized by in-game location/session flow (Overland → Capturing Houses → Editor & Keybindings → Travel & Autohide Matrix → Settings & Persistence) using the concrete **Reference Houses, Zones & Keybindings** table, and always verify slash commands with **`LibSlashCommander` disabled** (since it is an optional dependency).
-- **Live Debug Window (`ReturnToHouseDiagnostics.lua`):**
+- **Live Debug Window (`ReturnToHouseDebug.lua`):**
   - `/rth debug` (quiet aliases `/rth diagnostics`, `/rth diag`) opens the selectable multi-line **RtH Debug** `EditBox` window (`--- Live Debug Log ---`) for `Ctrl+C` bug reports; `/rth help` (quiet aliases `/rth info`, `/rth ?`) prints the command reference.
-  - `RTH.DiagLog(...)` is a zero-overhead no-op while **RtH Debug** is hidden. Log new user-initiated actions and state transitions upfront so bug reports capture full context.
+  - `RTH.DebugLog(...)` is a zero-overhead no-op while **RtH Debug** is hidden. Log new user-initiated actions and state transitions upfront so bug reports capture full context.
 - **Code Organization (`ARCHITECTURE.md`):**
   - Keep modules single-responsibility and under ~250 lines (`Record` = single entry, `List` = collection + ESO metadata, `SavedVars` = schema/migration/clamping, `UI` = shared pools/layout/tooltips/windows, `Hotkeys` = slots + keybinds, `Settings` = LibAddonMenu-2.0 panel).
 - **Collaboration, Pass Sizing & Regression Prevention:**

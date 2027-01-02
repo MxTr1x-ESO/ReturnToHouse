@@ -3,7 +3,7 @@ local ADDON_NAME = RTH.ADDON_NAME
 local PANEL_NAME = ADDON_NAME .. "Options"
 
 --- Refreshes dynamic control labels and tooltips in the LibAddonMenu-2.0 panel if created.
-function RTH.RefreshConfigPanel()
+function RTH.RefreshSettingsPanel()
     if CALLBACK_MANAGER and RTH.optionsPanel then
         CALLBACK_MANAGER:FireCallbacks("LAM-RefreshPanel", RTH.optionsPanel)
     end
@@ -82,7 +82,7 @@ local function BuildIntroOptions()
             width     = "half",
             func      = function()
                 RTH.SetWindowLocked(not RTH.sv.locked)
-                RTH.RefreshConfigPanel()
+                RTH.RefreshSettingsPanel()
             end,
         },
         {
@@ -178,7 +178,7 @@ local function BuildBehaviorOptions()
         MakeBehaviorCheckbox(
             "Show Keybindings in HUD",
             "Displays the [Key] column to the left of house names in the RtH HUD window.",
-            "showHotkeyLabels",
+            "showBindingLabels",
             RTH.RebuildHUD
         ),
         MakeBehaviorCheckbox(
@@ -262,7 +262,7 @@ function RTH.SetupSettingsMenu()
             end
             NudgeControlTop(ADDON_NAME .. "_LockWindowsBtn", -22)
             NudgeControlTop(ADDON_NAME .. "_AppearanceHeader", -18)
-            RTH.RefreshConfigPanel()
+            RTH.RefreshSettingsPanel()
         end)
     end
 
@@ -283,7 +283,7 @@ function RTH.SetupSettingsMenu()
                 name = "Open Debug",
                 tooltip = "Opens the RtH Debug window.",
                 width = "half",
-                func = function() RTH.ToggleDiagnosticsWindow() end,
+                func = function() RTH.ToggleDebugWindow() end,
             },
         },
     }) do

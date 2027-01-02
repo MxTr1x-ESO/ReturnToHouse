@@ -7,7 +7,7 @@ local RTH = ReturnToHouse
 --- @field ownerName string
 --- @field showInHud boolean
 --- @field arrivalMode "in"|"out"|"both"
---- @field hotkeySlot number|nil
+--- @field bindingSlot number|nil
 
 --- @class RTHSavedVars
 --- @field schemaVersion number
@@ -26,7 +26,7 @@ local RTH = ReturnToHouse
 --- @field maxEditorHouses number
 --- @field showIcons boolean
 --- @field showShareButton boolean
---- @field showHotkeyLabels boolean
+--- @field showBindingLabels boolean
 --- @field tooltipDelay number
 --- @field autohideInCombat boolean
 --- @field autohideInPvpZones boolean
@@ -52,7 +52,7 @@ local DEFAULT_SAVED_VARS = {
     maxEditorHouses    = 5,
     showIcons          = true,
     showShareButton    = true,
-    showHotkeyLabels   = true,
+    showBindingLabels   = true,
     tooltipDelay       = 1000,
     autohideInCombat   = true,
     autohideInPvpZones = true,
@@ -86,12 +86,12 @@ local function NormalizeHouseEntries(sv)
             entry.icon        = nil
             entry.isOwned     = nil
 
-            local slot = entry.hotkeySlot
-            if type(slot) == "number" and slot >= 1 and slot <= RTH.MAX_HOTKEY_SLOTS and not usedSlots[slot] then
+            local slot = entry.bindingSlot
+            if type(slot) == "number" and slot >= 1 and slot <= RTH.MAX_BINDING_SLOTS and not usedSlots[slot] then
                 usedSlots[slot] = true
-                entry.hotkeySlot = slot
+                entry.bindingSlot = slot
             else
-                entry.hotkeySlot = nil
+                entry.bindingSlot = nil
             end
 
             validHouses[#validHouses + 1] = entry

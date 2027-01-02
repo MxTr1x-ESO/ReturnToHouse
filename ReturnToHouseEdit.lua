@@ -24,8 +24,8 @@ function RTH.CommitEditRow(row, index, loseFocus)
     local changed = (entry.nickname ~= newNickname)
     if changed then
         entry.nickname = newNickname
-        RTH.RefreshKeybindingNames()
-        RTH.DiagLog("Nickname updated: %s -> %s", entry.houseName, RTH.GetEntryLabel(entry))
+        RTH.RefreshBindingNames()
+        RTH.DebugLog("Nickname updated: %s -> %s", entry.houseName, RTH.GetEntryLabel(entry))
     end
     if loseFocus then
         row.editBox:LoseFocus()
@@ -88,7 +88,7 @@ function RTH.InitializeEditRow(row)
     row.arrivalBtn:SetHandler("OnClicked", function()
         MutateEntry(function(entry)
             RTH.CycleArrivalMode(entry)
-            RTH.DiagLog("Arrival mode: %s -> %s", RTH.GetEntryLabel(entry), RTH.GetArrivalMode(entry))
+            RTH.DebugLog("Arrival mode: %s -> %s", RTH.GetEntryLabel(entry), RTH.GetArrivalMode(entry))
         end, false)
     end)
     RTH.AttachTooltip(row.arrivalBtn, function()
@@ -102,7 +102,7 @@ function RTH.InitializeEditRow(row)
     row.showInHudBtn:SetHandler("OnClicked", function()
         MutateEntry(function(entry)
             entry.showInHud = not RTH.IsShownInHud(entry)
-            RTH.DiagLog("HUD visibility for %s -> %s", RTH.GetEntryLabel(entry), entry.showInHud and "Show" or "Hide")
+            RTH.DebugLog("HUD visibility for %s -> %s", RTH.GetEntryLabel(entry), entry.showInHud and "Show" or "Hide")
         end, false)
     end)
     RTH.AttachTooltip(row.showInHudBtn, function()
@@ -117,16 +117,16 @@ function RTH.InitializeEditRow(row)
     if row.slotBtn then
         row.slotBtn:SetHandler("OnClicked", function()
             MutateEntry(function(entry)
-                RTH.CycleEntryHotkeySlot(entry)
-                RTH.DiagLog("Hotkey slot for %s -> %s", RTH.GetEntryLabel(entry), entry.hotkeySlot and tostring(entry.hotkeySlot) or "none")
+                RTH.CycleEntryBindingSlot(entry)
+                RTH.DebugLog("Binding slot for %s -> %s", RTH.GetEntryLabel(entry), entry.bindingSlot and tostring(entry.bindingSlot) or "none")
             end, true)
         end)
         RTH.AttachTooltip(row.slotBtn, function()
             local idx   = row.rowIndex
             local entry = idx and RTH.sv.houses[idx]
             if not entry then return nil end
-            local current = entry.hotkeySlot or 0
-            local nextSlot = RTH.GetNextAvailableHotkeySlot(current)
+            local current = entry.bindingSlot or 0
+            local nextSlot = RTH.GetNextAvailableBindingSlot(current)
             if current > 0 then
                 return nextSlot
                     and string.format("Binding Slot %d (click for Slot %d)", current, nextSlot)
@@ -235,11 +235,11 @@ function RTH.RefreshEditRow(row, index, rowWidth)
 
     if row.slotBtn then
         row.slotBtn:SetText("")
-        row.slotBtn:SetText(entry.hotkeySlot and tostring(entry.hotkeySlot) or "—")
+        row.slotBtn:SetText(entry.bindingSlot and tostring(entry.bindingSlot) or "—")
     end
 
     if row.hotkeyLabel then
-        row.hotkeyLabel:SetText(RTH.GetEntryHotkeyBadge(entry))
+        row.hotkeyLabel:SetText(RTH.GetEntryBindingBadge(entry))
     end
 
     row.moveUpBtn:SetEnabled(index > 1)
@@ -373,8 +373,8 @@ function RTH.OpenEditWindow()
     RTH.ShowStandaloneWindow(ReturnToHouseEditWindow, false)
     RTH.RebuildEditWindow(true)
     RTH.StartMovementClosePoll(ReturnToHouseEditWindow, RTH.CloseEditWindow)
-    if RTH.DiagLog then
-        RTH.DiagLog("RtH Editor opened")
+    if RTH.DebugLog then
+        RTH.DebugLog("RtH Editor opened")
     end
 end
 
@@ -383,8 +383,8 @@ function RTH.CloseEditWindow()
     if not ReturnToHouseEditWindow or ReturnToHouseEditWindow:IsHidden() then return end
     RTH.CommitEditWindowChanges()
     RTH.HideStandaloneWindow(ReturnToHouseEditWindow)
-    if RTH.DiagLog then
-        RTH.DiagLog("RtH Editor closed")
+    if RTH.DebugLog then
+        RTH.DebugLog("RtH Editor closed")
     end
 end
 

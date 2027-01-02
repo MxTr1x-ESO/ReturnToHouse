@@ -7,8 +7,8 @@ local MOVEMENT_CLOSE_EVENT = "ReturnToHouse_MovementClose"
 function RTH.Log(colorHex, fmt, ...)
     local msg = select("#", ...) > 0 and string.format(fmt, ...) or fmt
     d(string.format("|c%s[RTH]|r %s", colorHex, msg))
-    if RTH.DiagLog then
-        RTH.DiagLog("%s", msg)
+    if RTH.DebugLog then
+        RTH.DebugLog("%s", msg)
     end
 end
 
@@ -164,7 +164,7 @@ end
 --- @param window Control|nil
 --- @param addTooltip string|nil
 function RTH.InitializeHeaderTooltips(window, addTooltip)
-    local targets = window and { window } or { ReturnToHouseHUD, ReturnToHouseEditWindow, ReturnToHouseDiagnosticsWindow }
+    local targets = window and { window } or { ReturnToHouseHUD, ReturnToHouseEditWindow, ReturnToHouseDebugWindow }
     for _, win in ipairs(targets) do
         if win and not win.headerTooltipsInitialized then
             win.headerTooltipsInitialized = true

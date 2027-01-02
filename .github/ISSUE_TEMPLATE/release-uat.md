@@ -91,7 +91,7 @@ labels: testing
 - [ ] **B3. Memory-Only Ownership & Icon Schema Check:**
   - **Do:** Run `/reloadui` and inspect `~/Documents/Elder Scrolls Online/live/SavedVariables/ReturnToHouse.lua`.
   - **Verify:**
-    - [ ] Saved house records contain only `houseId`, `houseName`, `nickname`, `ownerName`, `showInHud`, `arrivalMode`, and `hotkeySlot` (no persisted `icon` or `isOwned` fields), while icons and ownership resolve live in-game
+    - [ ] Saved house records contain only `houseId`, `houseName`, `nickname`, `ownerName`, `showInHud`, `arrivalMode`, and `bindingSlot` (no persisted `icon` or `isOwned` fields), while icons and ownership resolve live in-game
 - [ ] **B4. Link in Chat & Hover Tooltips:**
   - **Do:** Click the **Link in Chat** icon on a HUD/Editor row, and hover over HUD rows, header icons, and Editor controls.
   - **Verify:**

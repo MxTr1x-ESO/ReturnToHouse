@@ -6,13 +6,13 @@ local ADDON_VERSION = "1.0.0"
 --- @field sv RTHSavedVars|nil
 --- @field optionsPanel Control|nil
 --- @field overrideAutohide boolean
---- @field MAX_HOTKEY_SLOTS number
+--- @field MAX_BINDING_SLOTS number
 --- @field SCHEMA_VERSION number
 local RTH = {
     ADDON_NAME       = ADDON_NAME,
     ADDON_AUTHOR     = ADDON_AUTHOR,
     ADDON_VERSION    = ADDON_VERSION,
-    MAX_HOTKEY_SLOTS = 10,
+    MAX_BINDING_SLOTS = 10,
     SCHEMA_VERSION   = 1,
     optionsPanel     = nil,
     sv               = nil,
@@ -48,11 +48,11 @@ function RTH.RefreshWindowVisibility(clearOverride)
             local why = RTH.sv.hidden and "user hidden"
                 or (autohide and not RTH.overrideAutohide and ("autohide: " .. (reason or "active")))
                 or (RTH.overrideAutohide and "manual override" or "normal")
-            RTH.DiagLog("HUD visibility -> %s (%s)", shouldShow and "shown" or "hidden", why)
+            RTH.DebugLog("HUD visibility -> %s (%s)", shouldShow and "shown" or "hidden", why)
         end
 
-        if RTH.RefreshDiagnosticsWindow then
-            RTH.RefreshDiagnosticsWindow()
+        if RTH.RefreshDebugWindow then
+            RTH.RefreshDebugWindow()
         end
     end
 end
@@ -88,13 +88,13 @@ function RTH.SetWindowLocked(locked)
     if not RTH.sv then return end
     local changed = (RTH.sv.locked ~= locked)
     RTH.sv.locked = locked
-    for _, frame in ipairs({ ReturnToHouseHUD, ReturnToHouseEditWindow, ReturnToHouseDiagnosticsWindow }) do
+    for _, frame in ipairs({ ReturnToHouseHUD, ReturnToHouseEditWindow, ReturnToHouseDebugWindow }) do
         if frame then
             frame:SetMovable(not locked)
         end
     end
-    if changed and RTH.DiagLog then
-        RTH.DiagLog("Windows %s", locked and "locked" or "unlocked")
+    if changed and RTH.DebugLog then
+        RTH.DebugLog("Windows %s", locked and "locked" or "unlocked")
     end
 end
 
@@ -110,20 +110,20 @@ function RTH.ResetWindowPosition()
     RTH.sv.editorLeft = nil
     RTH.sv.editorTop  = nil
 
-    CenterWindow(ReturnToHouseDiagnosticsWindow)
+    CenterWindow(ReturnToHouseDebugWindow)
     RTH.sv.debugLeft = nil
     RTH.sv.debugTop  = nil
 
     RTH.SetWindowLocked(false)
     RTH.SetWindowHidden(false)
-    if RTH.RefreshConfigPanel then
-        RTH.RefreshConfigPanel()
+    if RTH.RefreshSettingsPanel then
+        RTH.RefreshSettingsPanel()
     end
     RTH.Log("FFD700", "Window positions reset.")
 end
 
 --- Opens the LibAddonMenu-2.0 settings panel for Return to House.
-function RTH.OpenConfig()
+function RTH.OpenSettings()
     if LibAddonMenu2 and RTH.optionsPanel then
         LibAddonMenu2:OpenToPanel(RTH.optionsPanel)
     else
@@ -136,13 +136,13 @@ function RTH.OnAddHouseClicked()
     RTH.AddCurrentHouse()
 end
 
---- Title-bar "X" close button handler shared by HUD, Editor, and Diagnostics frames.
+--- Title-bar "X" close button handler shared by HUD, Editor, and Debug frames.
 --- @param frame Control
 function RTH.OnWindowCloseClicked(frame)
     if frame == ReturnToHouseEditWindow then
         RTH.CloseEditWindow()
-    elseif frame == ReturnToHouseDiagnosticsWindow then
-        RTH.CloseDiagnosticsWindow()
+    elseif frame == ReturnToHouseDebugWindow then
+        RTH.CloseDebugWindow()
     else
         RTH.SetWindowHidden(true)
     end
@@ -208,8 +208,8 @@ local function RegisterRuntimeEvents(sv)
     EVENT_MANAGER:RegisterForEvent(ADDON_NAME, EVENT_PLAYER_ACTIVATED, function()
         RTH.CloseEditWindow()
         RTH.RefreshWindowVisibility(true)
-        if RTH.DiagLog then
-            RTH.DiagLog("Zone activated (zoneId=%d, houseId=%d)", GetZoneId(GetUnitZoneIndex("player")) or 0, (GetCurrentZoneHouseId and GetCurrentZoneHouseId()) or 0)
+        if RTH.DebugLog then
+            RTH.DebugLog("Zone activated (zoneId=%d, houseId=%d)", GetZoneId(GetUnitZoneIndex("player")) or 0, (GetCurrentZoneHouseId and GetCurrentZoneHouseId()) or 0)
         end
     end)
 
@@ -251,7 +251,7 @@ EVENT_MANAGER:RegisterForEvent(ADDON_NAME, EVENT_ADD_ON_LOADED, function(_, addo
         sv.hudTop  = ReturnToHouseHUD:GetTop()
     end
     RestoreSavedPosition(ReturnToHouseEditWindow, "editorLeft", "editorTop")
-    RestoreSavedPosition(ReturnToHouseDiagnosticsWindow, "debugLeft", "debugTop")
+    RestoreSavedPosition(ReturnToHouseDebugWindow, "debugLeft", "debugTop")
 
     sceneFragment = ZO_HUDFadeSceneFragment:New(ReturnToHouseHUD)
     sceneFragment:SetConditional(function()
@@ -268,7 +268,7 @@ EVENT_MANAGER:RegisterForEvent(ADDON_NAME, EVENT_ADD_ON_LOADED, function(_, addo
     RTH.SetWindowLocked(sv.locked)
     RTH.InitializeHeaderTooltips()
     RTH.SetupSlashCommands()
-    RTH.RefreshKeybindingNames()
+    RTH.RefreshBindingNames()
     RTH.ApplyAppearance()
     RTH.SetupSettingsMenu()
 end)

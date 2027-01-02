@@ -16,7 +16,7 @@ end
 local function HandleSlashCommand(arg)
     if not RTH.sv then return end
     local trimmed = arg and zo_strtrim(arg) or ""
-    RTH.DiagLog("Slash command: /rth%s", trimmed ~= "" and (" " .. trimmed) or "")
+    RTH.DebugLog("Slash command: /rth%s", trimmed ~= "" and (" " .. trimmed) or "")
 
     if trimmed == "" then
         RTH.ToggleWindow()
@@ -29,9 +29,9 @@ local function HandleSlashCommand(arg)
     elseif cmd == "edit" or cmd == "editor" then
         RTH.ToggleEditWindow()
     elseif cmd == "settings" or cmd == "config" then
-        RTH.OpenConfig()
+        RTH.OpenSettings()
     elseif cmd == "debug" or cmd == "diagnostics" or cmd == "diag" then
-        RTH.ToggleDiagnosticsWindow()
+        RTH.ToggleDebugWindow()
     elseif cmd == "help" or cmd == "info" or cmd == "?" then
         PrintSlashHelp()
     else

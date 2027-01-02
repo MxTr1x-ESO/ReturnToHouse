@@ -29,7 +29,7 @@
                 pressed="esoui/art/chatwindow/chat_options_down.dds"
             />
             <OnClicked>
-                ReturnToHouse.OpenConfig()
+                ReturnToHouse.OpenSettings()
             </OnClicked>
         </Button>
 

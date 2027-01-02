@@ -46,14 +46,14 @@ end
 --- @param forceOutside boolean|nil
 function RTH.JumpToEntry(entry, forceOutside)
     if not entry then
-        RTH.DiagLog("JumpToEntry aborted: entry is nil")
+        RTH.DebugLog("JumpToEntry aborted: entry is nil")
         return
     end
 
     local inPvp   = RTH.IsInPvpZone()
     local canJump = (not CanJumpToHouseFromCurrentLocation) or CanJumpToHouseFromCurrentLocation()
     if inPvp or not canJump then
-        RTH.DiagLog("JumpToEntry blocked (inPvp=%s, canJump=%s)", tostring(inPvp), tostring(canJump))
+        RTH.DebugLog("JumpToEntry blocked (inPvp=%s, canJump=%s)", tostring(inPvp), tostring(canJump))
         RTH.Log("FF4444", "Cannot teleport to a house from your current location.")
         return
     end
@@ -70,7 +70,7 @@ function RTH.JumpToEntry(entry, forceOutside)
         end
     end
 
-    RTH.DiagLog("JumpToEntry: %s (houseId=%d, owner=%s, outside=%s)",
+    RTH.DebugLog("JumpToEntry: %s (houseId=%d, owner=%s, outside=%s)",
         RTH.GetEntryLabel(entry),
         entry.houseId,
         isOtherPlayer and entry.ownerName or "self",

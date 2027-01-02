@@ -54,9 +54,9 @@ local function BuildSnapshotText()
     }, "\n")
 end
 
---- Rebuilds the copy-pasteable snapshot + live event log inside ReturnToHouseDiagnosticsWindow.
-function RTH.RefreshDiagnosticsWindow()
-    local win = ReturnToHouseDiagnosticsWindow
+--- Rebuilds the copy-pasteable snapshot + live event log inside ReturnToHouseDebugWindow.
+function RTH.RefreshDebugWindow()
+    local win = ReturnToHouseDebugWindow
     if not win or win:IsHidden() then return end
 
     local outputBox = win:GetNamedChild("Output")
@@ -69,10 +69,10 @@ function RTH.RefreshDiagnosticsWindow()
     outputBox:SetText(BuildSnapshotText() .. "\n\n--- Live Debug Log ---\n" .. logBody)
 end
 
---- Appends a timestamped diagnostic message only while the Diagnostics window is open (zero overhead when closed).
+--- Appends a timestamped debug message only while the Debug window is open (zero overhead when closed).
 --- @param fmt string
-function RTH.DiagLog(fmt, ...)
-    local win = ReturnToHouseDiagnosticsWindow
+function RTH.DebugLog(fmt, ...)
+    local win = ReturnToHouseDebugWindow
     if not win or win:IsHidden() then return end
 
     local msg = select("#", ...) > 0 and string.format(fmt, ...) or fmt
@@ -81,14 +81,14 @@ function RTH.DiagLog(fmt, ...)
     if #logEntries > MAX_LOG_LINES then
         table.remove(logEntries, 1)
     end
-    RTH.RefreshDiagnosticsWindow()
+    RTH.RefreshDebugWindow()
 end
 
-local function EnsureDiagnosticsInitialized()
-    if isInitialized or not ReturnToHouseDiagnosticsWindow then return end
+local function EnsureDebugInitialized()
+    if isInitialized or not ReturnToHouseDebugWindow then return end
     isInitialized = true
 
-    local win        = ReturnToHouseDiagnosticsWindow
+    local win        = ReturnToHouseDebugWindow
     local scroll     = win:GetNamedChild("Scroll")
     local outputBox  = win:GetNamedChild("Output")
     local selectBtn  = win:GetNamedChild("SelectAll")
@@ -107,7 +107,7 @@ local function EnsureDiagnosticsInitialized()
 
     if selectBtn and outputBox then
         selectBtn:SetHandler("OnClicked", function()
-            RTH.RefreshDiagnosticsWindow()
+            RTH.RefreshDebugWindow()
             outputBox:TakeFocus()
             outputBox:SelectAll()
         end)
@@ -116,7 +116,7 @@ local function EnsureDiagnosticsInitialized()
 
     if refreshBtn then
         refreshBtn:SetHandler("OnClicked", function()
-            RTH.RefreshDiagnosticsWindow()
+            RTH.RefreshDebugWindow()
         end)
         RTH.AttachTooltip(refreshBtn, "Refreshes current zone, house, and debug snapshot")
     end
@@ -124,29 +124,29 @@ local function EnsureDiagnosticsInitialized()
     if clearBtn then
         clearBtn:SetHandler("OnClicked", function()
             logEntries = {}
-            RTH.RefreshDiagnosticsWindow()
+            RTH.RefreshDebugWindow()
         end)
         RTH.AttachTooltip(clearBtn, "Clears the live debug log")
     end
 end
 
-function RTH.OpenDiagnosticsWindow()
-    if not ReturnToHouseDiagnosticsWindow or not RTH.sv then return end
-    EnsureDiagnosticsInitialized()
-    RTH.ShowStandaloneWindow(ReturnToHouseDiagnosticsWindow, true)
-    RTH.RefreshDiagnosticsWindow()
+function RTH.OpenDebugWindow()
+    if not ReturnToHouseDebugWindow or not RTH.sv then return end
+    EnsureDebugInitialized()
+    RTH.ShowStandaloneWindow(ReturnToHouseDebugWindow, true)
+    RTH.RefreshDebugWindow()
 end
 
-function RTH.CloseDiagnosticsWindow()
-    RTH.HideStandaloneWindow(ReturnToHouseDiagnosticsWindow)
+function RTH.CloseDebugWindow()
+    RTH.HideStandaloneWindow(ReturnToHouseDebugWindow)
 end
 
-function RTH.ToggleDiagnosticsWindow()
-    if not ReturnToHouseDiagnosticsWindow then return end
-    if ReturnToHouseDiagnosticsWindow:IsHidden() then
-        RTH.OpenDiagnosticsWindow()
+function RTH.ToggleDebugWindow()
+    if not ReturnToHouseDebugWindow then return end
+    if ReturnToHouseDebugWindow:IsHidden() then
+        RTH.OpenDebugWindow()
     else
-        RTH.CloseDiagnosticsWindow()
+        RTH.CloseDebugWindow()
     end
 end
 

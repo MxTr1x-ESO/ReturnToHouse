@@ -16,7 +16,7 @@ local function ComputeMaxHotkeyColumnWidth(showHotkeys)
     if not showHotkeys then return 0 end
     local maxW = 0
     for _, entry in ipairs(visibleHudHouses) do
-        local w = MeasureBadgeWidth(RTH.GetEntryHotkeyBadge(entry))
+        local w = MeasureBadgeWidth(RTH.GetEntryBindingBadge(entry))
         if w > maxW then
             maxW = w
         end
@@ -37,7 +37,7 @@ local function InitializeHUDButton(btn)
     btn:SetHandler("OnClicked", function()
         local idx   = btn.rowIndex
         local entry = idx and visibleHudHouses[idx]
-        RTH.DiagLog("HUD row clicked (index=%s, target=%s)", tostring(idx), entry and RTH.GetEntryLabel(entry) or "nil")
+        RTH.DebugLog("HUD row clicked (index=%s, target=%s)", tostring(idx), entry and RTH.GetEntryLabel(entry) or "nil")
         RTH.JumpToEntry(entry)
     end)
 
@@ -45,7 +45,7 @@ local function InitializeHUDButton(btn)
         btn.shareBtn:SetHandler("OnClicked", function()
             local idx   = btn.rowIndex
             local entry = idx and visibleHudHouses[idx]
-            RTH.DiagLog("HUD Share clicked (index=%s, target=%s)", tostring(idx), entry and RTH.GetEntryLabel(entry) or "nil")
+            RTH.DebugLog("HUD Share clicked (index=%s, target=%s)", tostring(idx), entry and RTH.GetEntryLabel(entry) or "nil")
             RTH.ShareHouseLink(entry)
         end)
         RTH.AttachTooltip(btn.shareBtn, "Link in Chat")
@@ -55,7 +55,7 @@ local function InitializeHUDButton(btn)
         btn.jumpInBtn:SetHandler("OnClicked", function()
             local idx   = btn.rowIndex
             local entry = idx and visibleHudHouses[idx]
-            RTH.DiagLog("HUD JumpIn clicked (index=%s, target=%s)", tostring(idx), entry and RTH.GetEntryLabel(entry) or "nil")
+            RTH.DebugLog("HUD JumpIn clicked (index=%s, target=%s)", tostring(idx), entry and RTH.GetEntryLabel(entry) or "nil")
             RTH.JumpToEntry(entry, false)
         end)
         RTH.AttachTooltip(btn.jumpInBtn, "Travel Inside")
@@ -65,7 +65,7 @@ local function InitializeHUDButton(btn)
         btn.jumpOutBtn:SetHandler("OnClicked", function()
             local idx   = btn.rowIndex
             local entry = idx and visibleHudHouses[idx]
-            RTH.DiagLog("HUD JumpOut clicked (index=%s, target=%s)", tostring(idx), entry and RTH.GetEntryLabel(entry) or "nil")
+            RTH.DebugLog("HUD JumpOut clicked (index=%s, target=%s)", tostring(idx), entry and RTH.GetEntryLabel(entry) or "nil")
             RTH.JumpToEntry(entry, true)
         end)
         RTH.AttachTooltip(btn.jumpOutBtn, "Travel Outside")
@@ -97,7 +97,7 @@ local function ComputeRequiredHUDWidth()
     local layout      = RTH.GetLayout()
     local showIcons   = RTH.sv and RTH.sv.showIcons ~= false
     local showShare   = RTH.sv and RTH.sv.showShareButton ~= false
-    local showHotkeys = RTH.sv and RTH.sv.showHotkeyLabels ~= false
+    local showHotkeys = RTH.sv and RTH.sv.showBindingLabels ~= false
 
     local basePad = layout.buttonHorizontalPad
         + SCROLLBAR_GUTTER
@@ -142,7 +142,7 @@ function RTH.RefreshHUDButton(btn, index, rowWidth)
     local layout      = RTH.GetLayout()
     local showIcons   = RTH.sv and RTH.sv.showIcons ~= false
     local showShare   = RTH.sv and RTH.sv.showShareButton ~= false
-    local showHotkeys = RTH.sv and RTH.sv.showHotkeyLabels ~= false
+    local showHotkeys = RTH.sv and RTH.sv.showBindingLabels ~= false
     local isOwnHouse  = RTH.IsOwnHouse(entry)
     local showBoth    = isOwnHouse and (RTH.GetArrivalMode(entry) == "both")
 
@@ -160,7 +160,7 @@ function RTH.RefreshHUDButton(btn, index, rowWidth)
 
     local leftTarget
     if btn.hotkeyLabel then
-        local badge = showHotkeys and RTH.GetEntryHotkeyBadge(entry) or ""
+        local badge = showHotkeys and RTH.GetEntryBindingBadge(entry) or ""
         btn.hotkeyLabel:SetText(badge)
         btn.hotkeyLabel:SetHidden(badge == "")
         if currentHotkeyColWidth > 0 then
@@ -229,9 +229,9 @@ function RTH.ApplyAppearance()
 
     RTH.ApplyFrameStyle(ReturnToHouseHUD)
     RTH.ApplyFrameStyle(ReturnToHouseEditWindow)
-    RTH.ApplyFrameStyle(ReturnToHouseDiagnosticsWindow)
+    RTH.ApplyFrameStyle(ReturnToHouseDebugWindow)
     RTH.RefreshAllWindows()
-    if RTH.RefreshDiagnosticsWindow then
-        RTH.RefreshDiagnosticsWindow()
+    if RTH.RefreshDebugWindow then
+        RTH.RefreshDebugWindow()
     end
 end

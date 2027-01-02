@@ -125,9 +125,9 @@ function RTH.GetEntryTooltip(entry)
         lines[#lines + 1] = "Unowned (Preview)"
     end
 
-    local badge = RTH.GetEntryHotkeyBadge(entry)
-    if badge ~= "" and entry.hotkeySlot then
-        lines[#lines + 1] = string.format("Binding: Slot %d %s", entry.hotkeySlot, badge)
+    local badge = RTH.GetEntryBindingBadge(entry)
+    if badge ~= "" and entry.bindingSlot then
+        lines[#lines + 1] = string.format("Binding: Slot %d %s", entry.bindingSlot, badge)
     end
 
     return table.concat(lines, "\n")
@@ -138,7 +138,7 @@ end
 function RTH.ShareHouseLink(entry)
     if not entry then return end
     RTH.InsertHouseChatLink(entry.houseId, entry.ownerName)
-    RTH.DiagLog("Shared house link: %s", RTH.GetEntryLabel(entry))
+    RTH.DebugLog("Shared house link: %s", RTH.GetEntryLabel(entry))
 end
 
 local zoneNameCache = {}
@@ -274,7 +274,7 @@ function RTH.AddCurrentHouse()
         ownerName   = ownerName,
         showInHud   = true,
         arrivalMode = "in",
-        hotkeySlot  = nil,
+        bindingSlot  = nil,
     }
     table.insert(RTH.sv.houses, newEntry)
 
@@ -294,7 +294,7 @@ end
 function RTH.RemoveHouseAt(index)
     if not RTH.sv or not RTH.sv.houses[index] then return end
     local removed = table.remove(RTH.sv.houses, index)
-    RTH.RefreshKeybindingNames()
+    RTH.RefreshBindingNames()
     RTH.RefreshAllWindows()
     if removed then
         RTH.Log("FFD700", "Removed %s.", RTH.GetEntryLabel(removed))
@@ -309,6 +309,6 @@ function RTH.SwapHouseEntries(indexA, indexB)
     if not houses or not houses[indexA] or not houses[indexB] then return end
     houses[indexA], houses[indexB] = houses[indexB], houses[indexA]
     RTH.RefreshAllWindows()
-    RTH.DiagLog("Reordered rows %d <-> %d", indexA, indexB)
+    RTH.DebugLog("Reordered rows %d <-> %d", indexA, indexB)
 end
 

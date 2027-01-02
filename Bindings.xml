@@ -10,35 +10,35 @@
             <Action name="RETURNTOHOUSE_ADD_HOUSE">
                 <Down>ReturnToHouse_AddCurrentHouse()</Down>
             </Action>
-            <Action name="RETURNTOHOUSE_HOTKEY_1">
-                <Down>ReturnToHouse_JumpToHotkeySlot(1)</Down>
+            <Action name="RETURNTOHOUSE_BINDING_1">
+                <Down>ReturnToHouse_JumpToBindingSlot(1)</Down>
             </Action>
-            <Action name="RETURNTOHOUSE_HOTKEY_2">
-                <Down>ReturnToHouse_JumpToHotkeySlot(2)</Down>
+            <Action name="RETURNTOHOUSE_BINDING_2">
+                <Down>ReturnToHouse_JumpToBindingSlot(2)</Down>
             </Action>
-            <Action name="RETURNTOHOUSE_HOTKEY_3">
-                <Down>ReturnToHouse_JumpToHotkeySlot(3)</Down>
+            <Action name="RETURNTOHOUSE_BINDING_3">
+                <Down>ReturnToHouse_JumpToBindingSlot(3)</Down>
             </Action>
-            <Action name="RETURNTOHOUSE_HOTKEY_4">
-                <Down>ReturnToHouse_JumpToHotkeySlot(4)</Down>
+            <Action name="RETURNTOHOUSE_BINDING_4">
+                <Down>ReturnToHouse_JumpToBindingSlot(4)</Down>
             </Action>
-            <Action name="RETURNTOHOUSE_HOTKEY_5">
-                <Down>ReturnToHouse_JumpToHotkeySlot(5)</Down>
+            <Action name="RETURNTOHOUSE_BINDING_5">
+                <Down>ReturnToHouse_JumpToBindingSlot(5)</Down>
             </Action>
-            <Action name="RETURNTOHOUSE_HOTKEY_6">
-                <Down>ReturnToHouse_JumpToHotkeySlot(6)</Down>
+            <Action name="RETURNTOHOUSE_BINDING_6">
+                <Down>ReturnToHouse_JumpToBindingSlot(6)</Down>
             </Action>
-            <Action name="RETURNTOHOUSE_HOTKEY_7">
-                <Down>ReturnToHouse_JumpToHotkeySlot(7)</Down>
+            <Action name="RETURNTOHOUSE_BINDING_7">
+                <Down>ReturnToHouse_JumpToBindingSlot(7)</Down>
             </Action>
-            <Action name="RETURNTOHOUSE_HOTKEY_8">
-                <Down>ReturnToHouse_JumpToHotkeySlot(8)</Down>
+            <Action name="RETURNTOHOUSE_BINDING_8">
+                <Down>ReturnToHouse_JumpToBindingSlot(8)</Down>
             </Action>
-            <Action name="RETURNTOHOUSE_HOTKEY_9">
-                <Down>ReturnToHouse_JumpToHotkeySlot(9)</Down>
+            <Action name="RETURNTOHOUSE_BINDING_9">
+                <Down>ReturnToHouse_JumpToBindingSlot(9)</Down>
             </Action>
-            <Action name="RETURNTOHOUSE_HOTKEY_10">
-                <Down>ReturnToHouse_JumpToHotkeySlot(10)</Down>
+            <Action name="RETURNTOHOUSE_BINDING_10">
+                <Down>ReturnToHouse_JumpToBindingSlot(10)</Down>
             </Action>
         </Category>
     </Layer>
