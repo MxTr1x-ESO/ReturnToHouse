@@ -49,7 +49,7 @@ labels: testing
     diff -u tests/fixtures/ReturnToHouse_first-load_one-acct_one-server.lua tests/work/first-load.lua
     ```
   - **Verify:**
-    - [ ] Zero Lua errors on load; **RtH** HUD appears centered with `"Enter a house and click + above."`, default opacity (`85%`), scale (`100%`), and matching green `+`, Pencil, Gear, and `X` icons
+    - [ ] Zero Lua errors on load; **RtH** HUD appears centered with `"No houses added yet."`, default opacity (`85%`), scale (`100%`), and matching green `+`, Pencil, Gear, and `X` icons
     - [ ] **RtH Editor** and **RtH Debug** do not auto-open on launch
     - [ ] `diff -u` shows zero unexpected schema differences (only `hudLeft`/`hudTop` coordinates if screen resolution changed)
   <details><summary>Preview: rth-hud-first-load.png</summary>
@@ -193,7 +193,7 @@ labels: testing
 
 | Scenario / Boundary State | Expected Behavior | Pass? |
 | :--- | :--- | :---: |
-| **0 houses saved** | HUD displays `"Enter a house and click + above."` and Editor shows empty-state prompt. | [ ] |
+| **0 houses saved** | HUD displays `"No houses added yet."` and Editor shows empty-state prompt. | [ ] |
 | **All saved houses set to `Hidden`** | HUD displays `"All houses are hidden from the HUD."` while Editor retains all rows. | [ ] |
 | **60-character nickname (`Wildgrown Chapel`)** | Both HUD and Editor Nickname column widen up to `maxWidth` with zero text overlap or clipped icons. | [ ] |
 | **Mix of bound `[Shift-S]`, `[unset]`, and unassigned `—` rows** | HUD reserves consistent badge column width so all house nicknames align vertically. | [ ] |

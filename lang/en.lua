@@ -81,10 +81,6 @@ local STRINGS = {
     SI_RTH_HELP_DEBUG                = "  |cFFD700/rth debug|r — Open the copy-pasteable RtH Debug window",
     SI_RTH_HELP_HELP                 = "  |cFFD700/rth help|r — Show this command list",
     SI_RTH_LSC_DESCRIPTION           = "Return to House commands and quick house teleport",
-    SI_RTH_BINDING_CATEGORY          = "Return to House",
-    SI_RTH_BINDING_TOGGLE_WINDOW     = "Toggle Return to House HUD",
-    SI_RTH_BINDING_TOGGLE_EDITOR     = "Toggle Return to House Editor",
-    SI_RTH_BINDING_ADD_HOUSE         = "Add Current House",
     SI_RTH_BINDING_SLOT_FORMAT       = "House in Slot %d",
     SI_RTH_BINDING_UNSET_BADGE       = "[unset]",
 

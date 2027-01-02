@@ -60,7 +60,7 @@
   - Keep `SetMaxLineCount(1)` on `RTH_MeasureLabel` so multi-word strings do not wrap during `GetTextWidth()` measurement, and rely on XML `LEFT` + `RIGHT` dual anchors on `EditBox` controls rather than measuring sibling `GetLeft()` mid-layout.
 - **`ZO_ScrollContainer` Right Scrollbar Gutter (`ReturnToHouseHUD.lua`):**
   - `ZO_ScrollContainer` reserves `~16px` on the right edge for its vertical scrollbar track even when hidden. Subtract `SCROLLBAR_GUTTER` (`16`) when computing HUD row width (`rowW`) so right-aligned buttons (`Link in Chat`) never clip underneath the scrollbar area.
-- **Reticle vs. UI Cursor Movement Events (`ReturnToHouseUtils.lua`):**
+- **Reticle vs. UI Cursor Movement Events (`ReturnToHouseUI.lua`):**
   - `EVENT_NEW_MOVEMENT_IN_UI_MODE` only fires while `IsGameCameraUIModeActive()` is true. When a player exits a full-screen menu (such as Controls) with `Esc`, ESO returns directly to `hud` reticle mode—so `StartMovementClosePoll` pairs `EVENT_NEW_MOVEMENT_IN_UI_MODE` with a `100ms` `IsPlayerMoving()` check.
 - **Exterior (`Out`) Travel Zone & Event Restrictions:**
   - Traveling **Outside** (`Out`) of a house requires access to the surrounding overland zone (ESO Plus or owning the chapter/DLC); without zone access, ESO intercepts the jump with its native store upsell prompt.
