@@ -4,11 +4,13 @@ Working around current AI to github limititations.
 echo "https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/"$x
 done
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/.gitattributes
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/.github/ISSUE_TEMPLATE/api-bump.md
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/.github/ISSUE_TEMPLATE/bug-report.md
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/.github/ISSUE_TEMPLATE/release-uat.md
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/.gitignore
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ARCHITECTURE.md
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/Bindings.xml
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/CHANGELOG.md
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/DEV_GUIDE.md
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ESOUI.bbcode
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/FilelistForAI.txt
@@ -21,12 +23,10 @@ https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/Retur
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseDiagnostics.xml
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseEdit.lua
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseEdit.xml
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseEditRow.lua
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseHUD.lua
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseHUD.xml
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseHotkeys.lua
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseList.lua
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseRecord.lua
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseHouses.lua
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseRows.xml
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseSavedVars.lua
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseSettings.lua
@@ -34,7 +34,6 @@ https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/Retur
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseTeleport.lua
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseTemplates.xml
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseUI.lua
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseUtils.lua
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-diagnostics-empty.png
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-editor-3houses.png
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-editor-4houses.png
@@ -46,5 +45,6 @@ https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-settings-part2.png
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-slash-autocomplete.png
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/tests/fixtures/ReturnToHouse_first-load_one-acct_one-server.lua
+https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/tests/scripts/build-release.sh
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/tests/scripts/prepare-sv.sh
 https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/tests/scripts/sanitize-sv.sh
