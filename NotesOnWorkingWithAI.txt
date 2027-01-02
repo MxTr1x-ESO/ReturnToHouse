@@ -1,6 +1,31 @@
-AI is good at writing lua and xml... and even at looking up API calls (sometimes). 
+AI is good at writing lua and xml... and especially at figuring out the ESO API quickly. 
 
-And it write jibberish code if left to it's own devices. Think of a stuborn intern that refuses to take hints even if hit with a clue-by-four. It also suffers from NIH syndrom - failing at code reuse even if it is in the API that is is developing against. And it can get stuck in a loop and confused. 
+And it can generate jibberish code if you don't guide it. 
+
+The longer I'm working with AI, the more I realize that the problem is that it *must* be prompted and I'm still learning the prompts. Without guidance, it takes the fastest path to a possible solutions - which results in gibberish. 
+
+You want a DEV_GUIDE or similar - that is where the clue-by-fours live.  Work with it until it understands (on a specific scenario) and then have it update the DEV_GUIDE. 
+
+Moving to a ticketing system and setting it up decently made a big difference (github Issues). 
+This is helping with keeping Passes well defined and small.  
+Watch for Issues that need to be broken into smaller pieces - AI doesn't alway catch them. 
+
+Asking it to Summarize #<issue> works well - I've been capturing this into the Issue. 
+
+Code regeneration on major changes like refactors can cause regressions.  Make sure it has a copy from the repo immediately before doing one of these.  Get the changes split into small pieces so you can check for regressions and verify there aren't any.  I missed this once - and it took a good bit of work to clean up the mess. 
+
+Speaking of seeing the code, the AI I'm currently using cannot see github directly, cutting and pasting the raw links into the browser in batches of 10 causes the browser to load and send the page.  Which is a bit clunky.  That said, it works. 
+
+AI knows of a number of maintenance techniques and Audits that should be done on code: 
+ - Cleanup
+ - Refactor
+ - Consolidate 
+ - Code & Runtime Performance Audit
+ - First-Time User Experience & Message Clarity Audit
+ - UI Audit
+ - ESO API Defensive Safety & Combat Lockdown Audit
+
+The results on these have been good. 
 
 The approach that has been working best for me is: 
  - Work with it against a curated list of features in numbered Passes. 
@@ -17,6 +42,7 @@ Prompts for cleaning up when the Pass works... or resolving buggy code:
 - If you include the xml files, does that change your answer?  (it tends exclude these from it's logic)
 - Are there any exposed ESO native API calls that will simplify the code? (careful: this one tends to break at least one thing.. maybe 'exposed' will fix it.)
 - Are there any other areas that could suffer from synchronzation problems? 
+- Please do a Code & Runtime Performance Audit.  What is Session-Cached?  Is X session-cached? 
 
 This one helps a lot, but can introduce instability. 
 - Are there any calls in the native ESO API that would simplify the code?  What are the options? 
@@ -36,51 +62,3 @@ After a successful test, consider the following:
  - do the documents need to be updated?
  - did the version number get bumped appropriately?  (when released)
 
-... git hub links ... so the AI can see the published code.  paste in groups of 10
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/Bindings.xml
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseDiagnostics.xml
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseEdit.xml
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseHUD.xml
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseRows.xml
-
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseTemplates.xml
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouse.lua
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseConfig.lua
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseDiagnostics.lua
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseEdit.lua
-
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseEditRow.lua
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseHotkeys.lua
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseHUD.lua
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseList.lua
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseRecord.lua
-
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseSavedVars.lua
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseSlashCmds.lua
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseTeleport.lua
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseUI.lua
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouseUtils.lua
-
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ReturnToHouse.txt
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/ARCHITECTURE.md
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/DEV_GUIDE.md
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/README.md
-
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-diagnostics-empty.png
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-editor-3houses.png
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-editor-4houses.png
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-editor-5houses.png
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-editor-first-load.png
-
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-hud-first-load.png
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-keybindings.png
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-settings-part1.png
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-settings-part2.png
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/docs/images/rth-slash-autocomplete.png
-
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/tests/fixtures/ReturnToHouse_first-load_one-acct_one-server.lua
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/tests/scripts/prepare-sv.sh
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/tests/scripts/sanitize-sv.sh
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/.github/ISSUE_TEMPLATE/bug-report.md
-https://raw.githubusercontent.com/MxTr1x-ESO/ReturnToHouse/refs/heads/main/.github/ISSUE_TEMPLATE/release-uat.md
-.... 
