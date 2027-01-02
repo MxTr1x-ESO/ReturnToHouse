@@ -1,7 +1,5 @@
 local RTH = ReturnToHouse
 local ACTION_PREFIX = "Action"
-local ROW_BASE_PAD = 18
-local SCROLLBAR_GUTTER = 16
 
 local buttonPool
 local visibleHudHouses = {}
@@ -100,9 +98,9 @@ local function ComputeRequiredHUDWidth()
     local showHotkeys = RTH.sv and RTH.sv.showBindingLabels ~= false
 
     local basePad = layout.buttonHorizontalPad
-        + SCROLLBAR_GUTTER
+        + (layout.scrollbarGutter or 16)
         + (showIcons and (layout.iconLeftPad + layout.iconWidth + layout.contentIconGap) or layout.contentEdgePad)
-        + ROW_BASE_PAD
+        + (layout.rowBasePad or 18)
 
     currentHotkeyColWidth = ComputeMaxHotkeyColumnWidth(showHotkeys)
 
@@ -116,10 +114,10 @@ local function ComputeRequiredHUDWidth()
                 extra = extra + currentHotkeyColWidth + 8
             end
             if showShare then
-                extra = extra + 28
+                extra = extra + (layout.shareButtonWidth or 28)
             end
             if RTH.IsOwnHouse(entry) and RTH.GetArrivalMode(entry) == "both" then
-                extra = extra + 56
+                extra = extra + (layout.dualArrivalWidth or 56)
             end
             return extra
         end,
@@ -206,7 +204,7 @@ function RTH.RebuildHUD()
     RTH.UpdateEmptyPlaceholder(ReturnToHouseHUD, emptyMsg, "ZoFontGame", count)
 
     local winW = ComputeRequiredHUDWidth()
-    local rowW = winW - layout.buttonHorizontalPad - SCROLLBAR_GUTTER
+    local rowW = winW - layout.buttonHorizontalPad - (layout.scrollbarGutter or 16)
     RTH.FinalizeScrollableWindow(
         ReturnToHouseHUD,
         scrollChild,

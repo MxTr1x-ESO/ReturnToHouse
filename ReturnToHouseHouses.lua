@@ -33,6 +33,17 @@ function RTH.IsOtherPlayerHouse(entry)
     return owner ~= "" and not RTH.EqualsIgnoreCase(owner, GetDisplayName() or "")
 end
 
+--- Returns true if the given houseId corresponds to an unlocked collectible on this account.
+--- @param houseId number|nil
+--- @return boolean
+function RTH.IsHouseUnlocked(houseId)
+    local collectibleId = RTH.ResolveCollectibleMetadata(houseId)
+    if collectibleId and IsCollectibleUnlocked then
+        return IsCollectibleUnlocked(collectibleId) == true
+    end
+    return false
+end
+
 --- Returns true if the saved house record is owned by the currently logged-in account.
 --- @param entry RTHHouseEntry|nil
 --- @return boolean
@@ -41,11 +52,7 @@ function RTH.IsOwnHouse(entry)
     if (entry.ownerName or "") ~= "" then
         return true
     end
-    local collectibleId = RTH.ResolveCollectibleMetadata(entry.houseId)
-    if collectibleId and IsCollectibleUnlocked then
-        return IsCollectibleUnlocked(collectibleId) == true
-    end
-    return false
+    return RTH.IsHouseUnlocked(entry.houseId)
 end
 
 --- Returns true if the saved house record should be shown in the HUD window.
@@ -200,11 +207,11 @@ end
 --- @return string icon
 --- @return boolean isOwned
 local function ResolveCurrentHouseMetadata(houseId, ownerName)
-    local collectibleId, cName, icon = RTH.ResolveCollectibleMetadata(houseId)
+    local _, cName, icon = RTH.ResolveCollectibleMetadata(houseId)
     local isOwned = false
 
-    if collectibleId and (ownerName == "" or RTH.EqualsIgnoreCase(ownerName, GetDisplayName() or "")) then
-        isOwned = IsCollectibleUnlocked and IsCollectibleUnlocked(collectibleId) or false
+    if ownerName == "" or RTH.EqualsIgnoreCase(ownerName, GetDisplayName() or "") then
+        isOwned = RTH.IsHouseUnlocked(houseId)
     end
 
     local fallbackZone = GetZoneNameById(GetZoneId(GetUnitZoneIndex("player")))
