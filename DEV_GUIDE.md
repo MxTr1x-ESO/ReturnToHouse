@@ -88,7 +88,15 @@
 
 ---
 
-## 5. Planned Future Enhancements & Post-Release Cleanup (`v1.0.1` / `v1.1.0+`)
+## 5. Active Release Execution (`v1.0.0` — Pass 14)
+- **Pass 14A — End-to-End `v1.0.0-rc2` UAT Run:** Deploy `tests/work/ReturnToHouse-1.0.0.zip` cleanly into `AddOns/` with a fresh `SavedVariables` baseline and complete `.github/ISSUE_TEMPLATE/release-uat.md` (**Phases A–E** + **Edge-Case Matrix**).
+- **Pass 14B — ZOS PTS Verification:** Review upcoming ZOS PTS patch notes and test `ReturnToHouse` on PTS (verifying dual `## APIVersion` tags in `ReturnToHouse.txt` if applicable).
+- **Pass 14C — Final Release Screenshots:** Capture populated HUD and Editor screenshots, `docs/images/rth-hud-house-tooltip.png`, and a single combined scrolling capture of the Settings panel (`rth-settings.png` / `.pdf`).
+- **Pass 14D — Packaging, Minion Smoke Test & `v1.0.0` Launch:** Commit and tag `v1.0.0`, rebuild `ReturnToHouse-1.0.0.zip` via `./tests/scripts/build-release.sh`, smoke-test installation via **Minion**, and publish on **GitHub Releases** and **ESOUI** (`ESOUI.bbcode`).
+
+---
+
+## 6. Planned Future Enhancements & Post-Release Cleanup (`v1.0.1` / `v1.1.0+`)
 ### Features (`v1.1.0+`)
 - **Pre-Jump Zone & Event Access Detection:** Check zone DLC collectible unlock (`GetZoneCollectibleId` / `IsCollectibleUnlocked`) and event-gated exterior access (e.g., Night's Den) before calling `RequestJumpToHouse(..., true)` so RtH can display a clear `[RTH]` chat message instead of ESO's Crown Store upsell prompt or generic error alert.
 - **Capture House from Chat Link:** Allow adding a house directly from an ESO chat housing link (e.g., `/rth add |H1:housing:71:@aurahna|h|h` and/or a right-click context menu option `"Add to Return to House"` on chat house links) without needing to zone into the house first.
