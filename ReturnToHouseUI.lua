@@ -83,6 +83,7 @@ local function GetMeasureLabel(fontName)
     if not measureLabel then
         measureLabel = WINDOW_MANAGER:CreateControl("RTH_MeasureLabel", GuiRoot, CT_LABEL)
         measureLabel:SetHidden(true)
+        measureLabel:SetMaxLineCount(1)
         measureLabel:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
     end
     measureLabel:SetFont(fontName or "ZoFontGame")

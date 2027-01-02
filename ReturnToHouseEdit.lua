@@ -195,10 +195,6 @@ function RTH.RefreshEditRow(row, index, rowWidth)
     end
 
     if row.editBox then
-        row.editBox:ClearAnchors()
-        row.editBox:SetAnchor(LEFT, row.iconCtrl, RIGHT, RTH.EDIT_BOX_GAP, 0)
-        local liveSpan = (row.houseNameCtrl:GetLeft() - row.iconCtrl:GetRight()) - (RTH.EDIT_BOX_GAP * 2)
-        row.editBox:SetWidth(math.max(120, liveSpan))
         row.editBox:SetText(RTH.GetEntryLabel(entry))
         row.editBox:SetCursorPosition(0)
     end
@@ -248,7 +244,7 @@ function RTH.RefreshEditRow(row, index, rowWidth)
     row.moveDownBtn:SetHidden(index >= #RTH.sv.houses)
 end
 
-local EDIT_NON_TEXT_WIDTH = 915
+local EDIT_NON_TEXT_WIDTH = 942
 local editPool
 local currentEditWidth
 
@@ -282,12 +278,12 @@ end
 local function ComputeEditWidthForCurrentData()
     local layout = ReturnToHouseEditWindow.layout
     return RTH.ComputeDynamicWindowWidth(
-        "ZoFontGameSmall",
+        "ZoFontEditChat",
         RTH.sv.houses,
         RTH.GetEntryLabel,
         nil,
         EDIT_NON_TEXT_WIDTH,
-        9,
+        12,
         layout.minWidth or 1060,
         layout.maxWidth or 1510
     )
