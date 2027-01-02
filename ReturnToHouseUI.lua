@@ -144,6 +144,94 @@ function RTH.RefreshAllWindows()
     end
 end
 
+--- Centralizes house-list mutation synchronization (binding names, HUD/Editor rebuilds, and debug logging).
+--- @param logMsg string|nil
+--- @param opts { refreshBindings: boolean|nil, rebuildAll: boolean|nil }|nil
+function RTH.NotifyDataChanged(logMsg, opts)
+    if opts and opts.refreshBindings and RTH.RefreshBindingNames then
+        RTH.RefreshBindingNames()
+    end
+    if opts and opts.rebuildAll == false then
+        RTH.RebuildHUD()
+    else
+        RTH.RefreshAllWindows()
+    end
+    if RTH.RefreshDebugWindow then
+        RTH.RefreshDebugWindow()
+    end
+    if logMsg and RTH.DebugLog then
+        RTH.DebugLog("%s", logMsg)
+    end
+end
+
+local function GetManagedWindows()
+    return {
+        { frame = ReturnToHouseHUD,         leftKey = "hudLeft",    topKey = "hudTop",    persistCenter = true  },
+        { frame = ReturnToHouseEditWindow,  leftKey = "editorLeft", topKey = "editorTop", persistCenter = false },
+        { frame = ReturnToHouseDebugWindow, leftKey = "debugLeft",  topKey = "debugTop",  persistCenter = false },
+    }
+end
+
+--- Centers a window control on GuiRoot.
+--- @param frame Control|nil
+function RTH.CenterWindow(frame)
+    if not frame then return end
+    frame:ClearAnchors()
+    frame:SetAnchor(CENTER, GuiRoot, CENTER, 0, 0)
+end
+
+--- Persists the current screen coordinates for any registered RtH window.
+--- @param frame Control|nil
+function RTH.SaveWindowPosition(frame)
+    if not RTH.sv or not frame then return end
+    for _, spec in ipairs(GetManagedWindows()) do
+        if spec.frame == frame then
+            RTH.sv[spec.leftKey] = frame:GetLeft()
+            RTH.sv[spec.topKey]  = frame:GetTop()
+            return
+        end
+    end
+end
+
+--- Restores and screen-clamps saved positions for all registered RtH windows on startup.
+function RTH.RestoreAllWindowPositions()
+    if not RTH.sv then return end
+    for _, spec in ipairs(GetManagedWindows()) do
+        local frame = spec.frame
+        if frame then
+            frame:ClearAnchors()
+            if RTH.sv[spec.leftKey] and RTH.sv[spec.topKey] then
+                RTH.ClampFramePositionToScreen(frame, RTH.sv, spec.leftKey, spec.topKey)
+                frame:SetAnchor(TOPLEFT, GuiRoot, TOPLEFT, RTH.sv[spec.leftKey], RTH.sv[spec.topKey])
+            else
+                RTH.CenterWindow(frame)
+                if spec.persistCenter then
+                    RTH.sv[spec.leftKey] = frame:GetLeft()
+                    RTH.sv[spec.topKey]  = frame:GetTop()
+                end
+            end
+        end
+    end
+end
+
+--- Centers all registered RtH windows and updates/clears their persisted coordinates.
+function RTH.ResetAllWindowPositions()
+    if not RTH.sv then return end
+    for _, spec in ipairs(GetManagedWindows()) do
+        local frame = spec.frame
+        if frame then
+            RTH.CenterWindow(frame)
+            if spec.persistCenter then
+                RTH.sv[spec.leftKey] = frame:GetLeft()
+                RTH.sv[spec.topKey]  = frame:GetTop()
+            else
+                RTH.sv[spec.leftKey] = nil
+                RTH.sv[spec.topKey]  = nil
+            end
+        end
+    end
+end
+
 --- Attaches a delayed hover tooltip (static string or dynamic callback) to a control without overwriting existing handlers.
 --- @param control Control|nil
 --- @param textOrFn string|fun(self: Control):string|nil

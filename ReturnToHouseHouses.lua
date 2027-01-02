@@ -288,7 +288,7 @@ function RTH.AddCurrentHouse()
     }
     table.insert(RTH.sv.houses, newEntry)
 
-    RTH.RefreshAllWindows()
+    RTH.NotifyDataChanged()
 
     if RTH.IsOtherPlayerHouse(newEntry) then
         RTH.Log("00FF00", "Added %s (%s).", houseName, ownerName)
@@ -304,8 +304,7 @@ end
 function RTH.RemoveHouseAt(index)
     if not RTH.sv or not RTH.sv.houses[index] then return end
     local removed = table.remove(RTH.sv.houses, index)
-    RTH.RefreshBindingNames()
-    RTH.RefreshAllWindows()
+    RTH.NotifyDataChanged(nil, { refreshBindings = true })
     if removed then
         RTH.Log("FFD700", "Removed %s.", RTH.GetEntryLabel(removed))
     end
@@ -318,7 +317,6 @@ function RTH.SwapHouseEntries(indexA, indexB)
     local houses = RTH.sv and RTH.sv.houses
     if not houses or not houses[indexA] or not houses[indexB] then return end
     houses[indexA], houses[indexB] = houses[indexB], houses[indexA]
-    RTH.RefreshAllWindows()
-    RTH.DebugLog("Reordered rows %d <-> %d", indexA, indexB)
+    RTH.NotifyDataChanged(string.format("Reordered rows %d <-> %d", indexA, indexB))
 end
 

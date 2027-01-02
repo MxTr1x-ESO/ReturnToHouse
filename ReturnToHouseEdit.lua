@@ -24,8 +24,10 @@ function RTH.CommitEditRow(row, index, loseFocus)
     local changed = (entry.nickname ~= newNickname)
     if changed then
         entry.nickname = newNickname
-        RTH.RefreshBindingNames()
-        RTH.DebugLog("Nickname updated: %s -> %s", entry.houseName, RTH.GetEntryLabel(entry))
+        RTH.NotifyDataChanged(
+            string.format("Nickname updated: %s -> %s", entry.houseName, RTH.GetEntryLabel(entry)),
+            { refreshBindings = true, rebuildAll = false }
+        )
     end
     if loseFocus then
         row.editBox:LoseFocus()
@@ -61,12 +63,12 @@ function RTH.InitializeEditRow(row)
         local idx   = row.rowIndex
         local entry = idx and RTH.sv and RTH.sv.houses[idx]
         if not entry then return end
-        mutateFn(entry)
+        local logMsg = mutateFn(entry)
         if refreshAll then
-            RTH.RefreshAllWindows()
+            RTH.NotifyDataChanged(logMsg, { rebuildAll = true })
         else
             RTH.RefreshEditRow(row, idx)
-            RTH.RebuildHUD()
+            RTH.NotifyDataChanged(logMsg, { rebuildAll = false })
         end
     end
 
@@ -88,7 +90,7 @@ function RTH.InitializeEditRow(row)
     row.arrivalBtn:SetHandler("OnClicked", function()
         MutateEntry(function(entry)
             RTH.CycleArrivalMode(entry)
-            RTH.DebugLog("Arrival mode: %s -> %s", RTH.GetEntryLabel(entry), RTH.GetArrivalMode(entry))
+            return string.format("Arrival mode: %s -> %s", RTH.GetEntryLabel(entry), RTH.GetArrivalMode(entry))
         end, false)
     end)
     RTH.AttachTooltip(row.arrivalBtn, function()
@@ -102,7 +104,7 @@ function RTH.InitializeEditRow(row)
     row.showInHudBtn:SetHandler("OnClicked", function()
         MutateEntry(function(entry)
             entry.showInHud = not RTH.IsShownInHud(entry)
-            RTH.DebugLog("HUD visibility for %s -> %s", RTH.GetEntryLabel(entry), entry.showInHud and "Show" or "Hide")
+            return string.format("HUD visibility for %s -> %s", RTH.GetEntryLabel(entry), entry.showInHud and "Show" or "Hide")
         end, false)
     end)
     RTH.AttachTooltip(row.showInHudBtn, function()
@@ -118,7 +120,7 @@ function RTH.InitializeEditRow(row)
         row.slotBtn:SetHandler("OnClicked", function()
             MutateEntry(function(entry)
                 RTH.CycleEntryBindingSlot(entry)
-                RTH.DebugLog("Binding slot for %s -> %s", RTH.GetEntryLabel(entry), entry.bindingSlot and tostring(entry.bindingSlot) or "none")
+                return string.format("Binding slot for %s -> %s", RTH.GetEntryLabel(entry), entry.bindingSlot and tostring(entry.bindingSlot) or "none")
             end, true)
         end)
         RTH.AttachTooltip(row.slotBtn, function()

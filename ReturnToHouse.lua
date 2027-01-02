@@ -23,12 +23,6 @@ ReturnToHouse = RTH
 local sceneFragment
 local lastLoggedHudVisible
 
-local function CenterWindow(frame)
-    if not frame then return end
-    frame:ClearAnchors()
-    frame:SetAnchor(CENTER, GuiRoot, CENTER, 0, 0)
-end
-
 --- Refreshes HUD visibility based on hidden state, combat preference, and zone restrictions.
 --- @param clearOverride boolean|nil
 function RTH.RefreshWindowVisibility(clearOverride)
@@ -102,19 +96,7 @@ end
 --- Moves all RtH windows back to the center of the screen, unlocks them, and makes the HUD visible.
 function RTH.ResetWindowPosition()
     if not RTH.sv then return end
-
-    CenterWindow(ReturnToHouseHUD)
-    RTH.sv.hudLeft = ReturnToHouseHUD:GetLeft()
-    RTH.sv.hudTop  = ReturnToHouseHUD:GetTop()
-
-    CenterWindow(ReturnToHouseEditWindow)
-    RTH.sv.editorLeft = nil
-    RTH.sv.editorTop  = nil
-
-    CenterWindow(ReturnToHouseDebugWindow)
-    RTH.sv.debugLeft = nil
-    RTH.sv.debugTop  = nil
-
+    RTH.ResetAllWindowPositions()
     RTH.SetWindowLocked(false)
     RTH.SetWindowHidden(false)
     if RTH.RefreshSettingsPanel then
@@ -149,29 +131,10 @@ function RTH.OnWindowCloseClicked(frame)
     end
 end
 
---- XML OnMoveStop callback to persist HUD window coordinates.
---- @param frame Control
-function RTH.OnHUDMoveStop(frame)
-    if not RTH.sv or not frame then return end
-    RTH.sv.hudLeft = frame:GetLeft()
-    RTH.sv.hudTop  = frame:GetTop()
-end
-
---- XML OnMoveStop callback to persist Editor window coordinates.
---- @param frame Control
-function RTH.OnEditMoveStop(frame)
-    if not RTH.sv or not frame then return end
-    RTH.sv.editorLeft = frame:GetLeft()
-    RTH.sv.editorTop  = frame:GetTop()
-end
-
---- XML OnMoveStop callback to persist Debug window coordinates.
---- @param frame Control
-function RTH.OnDebugMoveStop(frame)
-    if not RTH.sv or not frame then return end
-    RTH.sv.debugLeft = frame:GetLeft()
-    RTH.sv.debugTop  = frame:GetTop()
-end
+--- XML OnMoveStop callbacks delegating to the window position registry.
+function RTH.OnHUDMoveStop(frame)   RTH.SaveWindowPosition(frame) end
+function RTH.OnEditMoveStop(frame)  RTH.SaveWindowPosition(frame) end
+function RTH.OnDebugMoveStop(frame) RTH.SaveWindowPosition(frame) end
 
 local function RegisterConfirmationDialogs()
     ZO_Dialogs_RegisterCustomDialog("RETURNTOHOUSE_CONFIRM_DELETE", {
@@ -234,25 +197,7 @@ EVENT_MANAGER:RegisterForEvent(ADDON_NAME, EVENT_ADD_ON_LOADED, function(_, addo
 
     local sv = RTH.InitializeSavedVars()
 
-    ReturnToHouseHUD:ClearAnchors()
-    local function RestoreSavedPosition(frame, leftKey, topKey)
-        if not frame then return end
-        frame:ClearAnchors()
-        if sv[leftKey] and sv[topKey] then
-            RTH.ClampFramePositionToScreen(frame, sv, leftKey, topKey)
-            frame:SetAnchor(TOPLEFT, GuiRoot, TOPLEFT, sv[leftKey], sv[topKey])
-        else
-            CenterWindow(frame)
-        end
-    end
-
-    RestoreSavedPosition(ReturnToHouseHUD, "hudLeft", "hudTop")
-    if not sv.hudLeft or not sv.hudTop then
-        sv.hudLeft = ReturnToHouseHUD:GetLeft()
-        sv.hudTop  = ReturnToHouseHUD:GetTop()
-    end
-    RestoreSavedPosition(ReturnToHouseEditWindow, "editorLeft", "editorTop")
-    RestoreSavedPosition(ReturnToHouseDebugWindow, "debugLeft", "debugTop")
+    RTH.RestoreAllWindowPositions()
 
     sceneFragment = ZO_HUDFadeSceneFragment:New(ReturnToHouseHUD)
     sceneFragment:SetConditional(function()
