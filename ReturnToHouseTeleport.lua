@@ -50,6 +50,12 @@ function RTH.JumpToEntry(entry, forceOutside)
         return
     end
 
+    if IsUnitInCombat and IsUnitInCombat("player") then
+        RTH.DebugLog("JumpToEntry blocked: player is in combat")
+        RTH.Log("FF4444", "Cannot teleport to a house while in combat.")
+        return
+    end
+
     local inPvp   = RTH.IsInPvpZone()
     local canJump = (not CanJumpToHouseFromCurrentLocation) or CanJumpToHouseFromCurrentLocation()
     if inPvp or not canJump then

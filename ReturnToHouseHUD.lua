@@ -202,7 +202,7 @@ function RTH.RebuildHUD()
 
     local emptyMsg = (totalSaved > 0)
         and "All houses are hidden from the HUD."
-        or  "Enter a house and click + above."
+        or  RTH.EMPTY_HOUSES_MESSAGE
     RTH.UpdateEmptyPlaceholder(ReturnToHouseHUD, emptyMsg, "ZoFontGame", count)
 
     local winW = ComputeRequiredHUDWidth()

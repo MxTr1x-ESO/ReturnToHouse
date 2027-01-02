@@ -108,10 +108,11 @@ end
 --- @param topKey string
 function RTH.ClampFramePositionToScreen(frame, sv, leftKey, topKey)
     if not frame or not sv or not sv[leftKey] or not sv[topKey] then return end
+    local scale  = sv.scale or 1.0
     local rootW  = GuiRoot and GuiRoot:GetWidth() or 1920
     local rootH  = GuiRoot and GuiRoot:GetHeight() or 1080
-    local frameW = frame:GetWidth() or 235
-    local frameH = frame:GetHeight() or 120
+    local frameW = (frame:GetWidth() or 235) * scale
+    local frameH = (frame:GetHeight() or 120) * scale
 
     sv[leftKey] = zo_clamp(sv[leftKey], 0, math.max(0, rootW - frameW))
     sv[topKey]  = zo_clamp(sv[topKey],  0, math.max(0, rootH - frameH))

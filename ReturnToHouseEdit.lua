@@ -12,7 +12,7 @@ function RTH.CommitEditRow(row, index, loseFocus)
     local entry = RTH.sv.houses[idx]
     if not entry then return false end
 
-    local trimmed = zo_strtrim(row.editBox:GetText() or "")
+    local trimmed = zo_strtrim((row.editBox:GetText() or ""):gsub("|", ""))
     local defaultLabel = RTH.GetEntryLabel({
         houseId   = entry.houseId,
         houseName = entry.houseName,
@@ -251,15 +251,15 @@ local editPool
 local currentEditWidth
 
 local HEADER_TO_ROW_FIELD = {
-    { header = "HeaderName",      field = "editBox",       xOffset = -2 },
-    { header = "HeaderHouseName", field = "houseNameCtrl", xOffset = 0 },
-    { header = "HeaderZone",      field = "zoneLabel",     xOffset = 0 },
-    { header = "HeaderOwner",     field = "ownerLabel",    xOffset = 0 },
-    { header = "HeaderArrival",   field = "arrivalBtn",    xOffset = 0 },
-    { header = "HeaderShowInHud", field = "showInHudBtn",  xOffset = 0 },
-    { header = "HeaderSlot",      field = "slotBtn",       xOffset = 0 },
-    { header = "HeaderHotkey",    field = "hotkeyLabel",   xOffset = 0 },
-    { header = "HeaderShare",     field = "shareBtn",      xOffset = -2 },
+    { header = "HeaderName",      field = "editBox",       xOffset = -2, centered = false },
+    { header = "HeaderHouseName", field = "houseNameCtrl", xOffset = 0,  centered = false },
+    { header = "HeaderZone",      field = "zoneLabel",     xOffset = 0,  centered = false },
+    { header = "HeaderOwner",     field = "ownerLabel",    xOffset = 0,  centered = false },
+    { header = "HeaderArrival",   field = "arrivalBtn",    xOffset = 0,  centered = true  },
+    { header = "HeaderShowInHud", field = "showInHudBtn",  xOffset = 0,  centered = true  },
+    { header = "HeaderSlot",      field = "slotBtn",       xOffset = 0,  centered = true  },
+    { header = "HeaderHotkey",    field = "hotkeyLabel",   xOffset = 0,  centered = false },
+    { header = "HeaderShare",     field = "shareBtn",      xOffset = -2, centered = false },
 }
 
 local function GetEditPool(scrollChild)
@@ -297,15 +297,28 @@ local function AnchorHeadersToFirstRow(pool, count)
 
     local firstRow = (count > 0) and pool:GetActiveObject(1) or nil
     local winLeft  = win:GetLeft() or 0
+    local scale    = win:GetScale()
+    if not scale or scale <= 0 then
+        scale = (RTH.sv and RTH.sv.scale) or 1.0
+    end
 
     for _, spec in ipairs(HEADER_TO_ROW_FIELD) do
         local headerCtrl = win:GetNamedChild(spec.header)
         if headerCtrl then
             local targetCtrl = firstRow and firstRow[spec.field]
             if targetCtrl then
-                local colOffsetX = (targetCtrl:GetLeft() - winLeft) + spec.xOffset
+                local colOffsetX = ((targetCtrl:GetLeft() - winLeft) / scale) + spec.xOffset
                 headerCtrl:ClearAnchors()
-                headerCtrl:SetAnchor(TOPLEFT, win, TOPLEFT, colOffsetX, 40)
+                headerCtrl:SetMaxLineCount(1)
+                if spec.centered then
+                    headerCtrl:SetAnchor(TOPLEFT, win, TOPLEFT, colOffsetX, 40)
+                    headerCtrl:SetWidth(targetCtrl:GetWidth())
+                    headerCtrl:SetHorizontalAlignment(TEXT_ALIGN_CENTER)
+                else
+                    headerCtrl:SetAnchor(TOPLEFT, win, TOPLEFT, colOffsetX, 40)
+                    headerCtrl:SetWidth(0)
+                    headerCtrl:SetHorizontalAlignment(TEXT_ALIGN_LEFT)
+                end
                 headerCtrl:SetHidden(false)
             else
                 headerCtrl:SetHidden(true)
@@ -345,7 +358,7 @@ function RTH.RebuildEditWindow(recalculateWidth)
 
     RTH.UpdateEmptyPlaceholder(
         ReturnToHouseEditWindow,
-        "No houses added yet — enter any player house and click the green + button above.",
+        RTH.EMPTY_HOUSES_MESSAGE,
         "ZoFontGame",
         count
     )

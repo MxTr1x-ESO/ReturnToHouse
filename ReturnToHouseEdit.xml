@@ -36,7 +36,7 @@
                 <Label name="$(parent)HeaderHotkey" inherits="ReturnToHouseEditHeaderLabelTemplate" text="BINDING" />
                 <Label name="$(parent)HeaderSlot" inherits="ReturnToHouseEditHeaderLabelTemplate" text="SLOT" />
                 <Label name="$(parent)HeaderShowInHud" inherits="ReturnToHouseEditHeaderLabelTemplate" text="HUD" />
-                <Label name="$(parent)HeaderArrival" inherits="ReturnToHouseEditHeaderLabelTemplate" text="ARRIVAL" />
+                <Label name="$(parent)HeaderArrival" inherits="ReturnToHouseEditHeaderLabelTemplate" text="ARRIVE" />
                 <Label name="$(parent)HeaderOwner" inherits="ReturnToHouseEditHeaderLabelTemplate" text="OWNER" />
                 <Label name="$(parent)HeaderZone" inherits="ReturnToHouseEditHeaderLabelTemplate" text="ZONE" />
                 <Label name="$(parent)HeaderHouseName" inherits="ReturnToHouseEditHeaderLabelTemplate" text="HOUSE NAME" />

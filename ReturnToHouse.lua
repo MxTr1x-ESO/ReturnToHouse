@@ -90,6 +90,7 @@ function RTH.SetWindowLocked(locked)
     RTH.sv.locked = locked
     for _, frame in ipairs({ ReturnToHouseHUD, ReturnToHouseEditWindow, ReturnToHouseDebugWindow }) do
         if frame then
+            frame:SetMouseEnabled(true)
             frame:SetMovable(not locked)
         end
     end

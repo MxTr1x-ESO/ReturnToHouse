@@ -1,4 +1,5 @@
 local RTH = ReturnToHouse
+RTH.EMPTY_HOUSES_MESSAGE = "No houses added yet.\nEnter a house and click +\nor run /rth add."
 local MOVEMENT_CLOSE_EVENT = "ReturnToHouse_MovementClose"
 
 --- Prints a prefixed chat message in the given hex color and mirrors it to Diagnostics when open.
@@ -251,6 +252,7 @@ function RTH.UpdateEmptyPlaceholder(frame, message, font, count)
     local emptyLabel = frame:GetNamedChild("EmptyLabel")
     if not emptyLabel then
         emptyLabel = WINDOW_MANAGER:CreateControl(frame:GetName() .. "EmptyLabel", frame, CT_LABEL)
+        emptyLabel:SetMouseEnabled(false)
         emptyLabel:SetFont(font)
         emptyLabel:SetColor(0.75, 0.75, 0.75, 1)
         emptyLabel:SetHorizontalAlignment(TEXT_ALIGN_CENTER)
@@ -281,7 +283,13 @@ function RTH.FinalizeScrollableWindow(frame, scrollChild, pool, count, windowWid
 
     if count == 0 then
         scrollChild:SetDimensions(rowWidth, 1)
-        frame:SetHeight(frame.layout.minHeight or 110)
+        local emptyLabel = frame:GetNamedChild("EmptyLabel")
+        local textH = 40
+        if emptyLabel then
+            frame:SetHeight(300)
+            textH = emptyLabel:GetTextHeight()
+        end
+        frame:SetHeight(math.max(frame.layout.minHeight or 110, math.ceil(textH) + 64))
         return
     end
 

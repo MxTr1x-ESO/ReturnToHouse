@@ -82,8 +82,10 @@ end
 --- @param entry RTHHouseEntry
 --- @return string
 function RTH.GetEntryLabel(entry)
-    if entry.nickname and entry.nickname ~= "" then
-        return entry.nickname
+    if not entry then return "" end
+    local nick = entry.nickname and zo_strtrim(entry.nickname) or ""
+    if nick ~= "" then
+        return nick
     end
     if RTH.IsOtherPlayerHouse(entry) then
         return string.format("%s (%s)", entry.houseName, entry.ownerName)
@@ -205,8 +207,9 @@ local function ResolveCurrentHouseMetadata(houseId, ownerName)
         isOwned = IsCollectibleUnlocked and IsCollectibleUnlocked(collectibleId) or false
     end
 
+    local fallbackZone = GetZoneNameById(GetZoneId(GetUnitZoneIndex("player")))
     local houseName = cName
-        or GetZoneNameById(GetZoneId(GetUnitZoneIndex("player")))
+        or ((fallbackZone and fallbackZone ~= "") and fallbackZone or nil)
         or ("House #" .. houseId)
     local resolvedIcon = icon or RTH.GetLayout().fallbackIcon
     return houseName, resolvedIcon, isOwned
