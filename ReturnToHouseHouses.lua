@@ -1,9 +1,9 @@
 local RTH = ReturnToHouse
 
 local ARRIVAL_MODES = {
-    ["in"]   = { short = "In",   next = "out",  tooltip = "Arrival: Inside (click for Outside)" },
-    ["out"]  = { short = "Out",  next = "both", tooltip = "Arrival: Outside (click for Both)" },
-    ["both"] = { short = "Both", next = "in",   tooltip = "Arrival: Both (click for Inside)" },
+    ["in"]   = { short = GetString(SI_RTH_ARRIVAL_IN_SHORT),   next = "out",  tooltip = GetString(SI_RTH_ARRIVAL_IN_TOOLTIP) },
+    ["out"]  = { short = GetString(SI_RTH_ARRIVAL_OUT_SHORT),  next = "both", tooltip = GetString(SI_RTH_ARRIVAL_OUT_TOOLTIP) },
+    ["both"] = { short = GetString(SI_RTH_ARRIVAL_BOTH_SHORT), next = "in",   tooltip = GetString(SI_RTH_ARRIVAL_BOTH_TOOLTIP) },
 }
 
 --- Returns true if `mode` is a recognized arrival mode ("in", "out", or "both").
@@ -113,30 +113,30 @@ function RTH.GetEntryTooltip(entry)
 
     if entry.nickname and entry.nickname ~= "" then
         lines[#lines + 1] = entry.nickname
-        lines[#lines + 1] = "House: " .. entry.houseName
+        lines[#lines + 1] = string.format(GetString(SI_RTH_TIP_HOUSE_PREFIX), entry.houseName)
     else
         lines[#lines + 1] = entry.houseName
     end
 
     local zoneName = RTH.GetHouseZoneName(entry.houseId)
     if zoneName ~= "" then
-        lines[#lines + 1] = "Zone: " .. zoneName
+        lines[#lines + 1] = string.format(GetString(SI_RTH_TIP_ZONE_PREFIX), zoneName)
     end
 
     if isOtherPlayer then
-        lines[#lines + 1] = "Owner: " .. entry.ownerName
+        lines[#lines + 1] = string.format(GetString(SI_RTH_TIP_OWNER_PREFIX), entry.ownerName)
     elseif isOwnHouse then
-        lines[#lines + 1] = "Your House"
+        lines[#lines + 1] = GetString(SI_RTH_TIP_YOUR_HOUSE)
         local mode = RTH.GetArrivalMode(entry)
-        local arrivalText = (mode == "both" and "Both (In / Out)") or (mode == "out" and "Outside") or "Inside"
-        lines[#lines + 1] = "Arrival: " .. arrivalText
+        local arrivalText = (mode == "both" and GetString(SI_RTH_TIP_ARRIVAL_BOTH)) or (mode == "out" and GetString(SI_RTH_TIP_ARRIVAL_OUT)) or GetString(SI_RTH_TIP_ARRIVAL_IN)
+        lines[#lines + 1] = arrivalText
     else
-        lines[#lines + 1] = "Unowned (Preview)"
+        lines[#lines + 1] = GetString(SI_RTH_TIP_UNOWNED_PREVIEW)
     end
 
     local badge = RTH.GetEntryBindingBadge(entry)
     if badge ~= "" and entry.bindingSlot then
-        lines[#lines + 1] = string.format("Binding: Slot %d %s", entry.bindingSlot, badge)
+        lines[#lines + 1] = string.format(GetString(SI_RTH_TIP_BINDING_SLOT), entry.bindingSlot, badge)
     end
 
     return table.concat(lines, "\n")
@@ -263,7 +263,7 @@ function RTH.AddCurrentHouse()
 
     local houseId = GetCurrentZoneHouseId()
     if not houseId or houseId == 0 then
-        RTH.Log("FF4444", "You must be inside a player house to add it.")
+        RTH.Log("FF4444", GetString(SI_RTH_ERR_MUST_BE_IN_HOUSE))
         return
     end
 
@@ -272,7 +272,7 @@ function RTH.AddCurrentHouse()
 
     for _, existing in ipairs(RTH.sv.houses) do
         if existing.houseId == houseId and RTH.EqualsIgnoreCase(existing.ownerName or "", ownerName) then
-            RTH.Log("FFAA00", "%s is already in your list.", RTH.GetEntryLabel(existing))
+            RTH.Log("FFAA00", GetString(SI_RTH_WARN_ALREADY_IN_LIST), RTH.GetEntryLabel(existing))
             return
         end
     end
@@ -291,11 +291,11 @@ function RTH.AddCurrentHouse()
     RTH.NotifyDataChanged()
 
     if RTH.IsOtherPlayerHouse(newEntry) then
-        RTH.Log("00FF00", "Added %s (%s).", houseName, ownerName)
+        RTH.Log("00FF00", GetString(SI_RTH_MSG_ADDED_OTHER), houseName, ownerName)
     elseif not isOwned then
-        RTH.Log("00FF00", "Added %s (Preview).", houseName)
+        RTH.Log("00FF00", GetString(SI_RTH_MSG_ADDED_PREVIEW), houseName)
     else
-        RTH.Log("00FF00", "Added %s.", houseName)
+        RTH.Log("00FF00", GetString(SI_RTH_MSG_ADDED_OWN), houseName)
     end
 end
 
@@ -306,7 +306,7 @@ function RTH.RemoveHouseAt(index)
     local removed = table.remove(RTH.sv.houses, index)
     RTH.NotifyDataChanged(nil, { refreshBindings = true })
     if removed then
-        RTH.Log("FFD700", "Removed %s.", RTH.GetEntryLabel(removed))
+        RTH.Log("FFD700", GetString(SI_RTH_MSG_REMOVED), RTH.GetEntryLabel(removed))
     end
 end
 

@@ -6,7 +6,7 @@ ZO_CreateStringId("SI_BINDING_NAME_RETURNTOHOUSE_TOGGLE_EDITOR", "Toggle Return 
 ZO_CreateStringId("SI_BINDING_NAME_RETURNTOHOUSE_ADD_HOUSE",     "Add Current House")
 
 for slot = 1, RTH.MAX_BINDING_SLOTS do
-    ZO_CreateStringId("SI_BINDING_NAME_RETURNTOHOUSE_BINDING_" .. slot, string.format("House in Slot %d", slot))
+    ZO_CreateStringId("SI_BINDING_NAME_RETURNTOHOUSE_BINDING_" .. slot, string.format(GetString(SI_RTH_BINDING_SLOT_FORMAT), slot))
 end
 
 --- Returns a map of `[slotNumber] = entry` for all houses currently assigned a binding slot.
@@ -94,7 +94,7 @@ function RTH.GetEntryBindingBadge(entry)
     if keyText and keyText ~= "" then
         return string.format("[%s]", keyText)
     end
-    return "[unset]"
+    return GetString(SI_RTH_BINDING_UNSET_BADGE)
 end
 
 --- Kept as a no-op compatibility stub (ESO loads Controls -> Keybindings strings at game launch).

@@ -52,7 +52,7 @@ function RTH.JumpToEntry(entry, forceOutside)
 
     if IsUnitInCombat and IsUnitInCombat("player") then
         RTH.DebugLog("JumpToEntry blocked: player is in combat")
-        RTH.Log("FF4444", "Cannot teleport to a house while in combat.")
+        RTH.Log("FF4444", GetString(SI_RTH_ERR_IN_COMBAT))
         return
     end
 
@@ -60,7 +60,7 @@ function RTH.JumpToEntry(entry, forceOutside)
     local canJump = (not CanJumpToHouseFromCurrentLocation) or CanJumpToHouseFromCurrentLocation()
     if inPvp or not canJump then
         RTH.DebugLog("JumpToEntry blocked (inPvp=%s, canJump=%s)", tostring(inPvp), tostring(canJump))
-        RTH.Log("FF4444", "Cannot teleport to a house from your current location.")
+        RTH.Log("FF4444", GetString(SI_RTH_ERR_CANNOT_JUMP_HERE))
         return
     end
 

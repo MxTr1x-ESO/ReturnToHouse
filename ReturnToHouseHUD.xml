@@ -4,7 +4,7 @@
             <Dimensions x="235" y="120" />
             <Anchor point="CENTER" relativeTo="GuiRoot" relativePoint="CENTER" />
             <OnInitialized>
-                self:GetNamedChild("Title"):SetText("RtH")
+                self:GetNamedChild("Title"):SetText(GetString(SI_RTH_HUD_TITLE))
                 self.layout = {
                     minWidth            = 235,
                     maxWidth            = 560,

@@ -1,6 +1,6 @@
 # Return to House — Architecture
 
-Return to House (RtH) is a modular Elder Scrolls Online Lua/XML add-on organized into **18 files** (`ReturnToHouse.txt`, 11 Lua modules, 5 XML layout files, and `Bindings.xml`).
+Return to House (RtH) is a modular Elder Scrolls Online Lua/XML add-on organized into **19 files** (`ReturnToHouse.txt`, `lang/en.lua`, 11 Lua modules, 5 XML layout files, and `Bindings.xml`).
 
 ## Module Layout
 

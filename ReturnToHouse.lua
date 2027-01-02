@@ -102,7 +102,7 @@ function RTH.ResetWindowPosition()
     if RTH.RefreshSettingsPanel then
         RTH.RefreshSettingsPanel()
     end
-    RTH.Log("FFD700", "Window positions reset.")
+    RTH.Log("FFD700", GetString(SI_RTH_WINDOW_POSITIONS_RESET))
 end
 
 --- Opens the LibAddonMenu-2.0 settings panel for Return to House.
@@ -110,7 +110,7 @@ function RTH.OpenSettings()
     if LibAddonMenu2 and RTH.optionsPanel then
         LibAddonMenu2:OpenToPanel(RTH.optionsPanel)
     else
-        RTH.Log("FF4444", "LibAddonMenu-2.0 settings panel is not available.")
+        RTH.Log("FF4444", GetString(SI_RTH_LAM_NOT_AVAILABLE))
     end
 end
 
@@ -138,8 +138,8 @@ function RTH.OnDebugMoveStop(frame) RTH.SaveWindowPosition(frame) end
 
 local function RegisterConfirmationDialogs()
     ZO_Dialogs_RegisterCustomDialog("RETURNTOHOUSE_CONFIRM_DELETE", {
-        title = { text = "Remove House" },
-        mainText = { text = "Are you sure you want to remove |cFFD700<<1>>|r from your list?" },
+        title = { text = GetString(SI_RTH_DIALOG_REMOVE_TITLE) },
+        mainText = { text = GetString(SI_RTH_DIALOG_REMOVE_TEXT) },
         buttons = {
             {
                 text = SI_DIALOG_YES,

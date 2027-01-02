@@ -4,7 +4,7 @@
             <Dimensions x="560" y="380" />
             <Anchor point="CENTER" relativeTo="GuiRoot" relativePoint="CENTER" />
             <OnInitialized>
-                self:GetNamedChild("Title"):SetText("RtH Debug")
+                self:GetNamedChild("Title"):SetText(GetString(SI_RTH_DEBUG_TITLE))
                 local scroll = self:GetNamedChild("Scroll")
                 scroll:ClearAnchors()
                 scroll:SetAnchor(TOPLEFT, self, TOPLEFT, 10, 42)
@@ -22,15 +22,15 @@
                     <Anchor point="TOPLEFT" relativeTo="$(parent)TextBG" relativePoint="TOPLEFT" offsetX="8" offsetY="6" />
                     <Anchor point="BOTTOMRIGHT" relativeTo="$(parent)TextBG" relativePoint="BOTTOMRIGHT" offsetX="-8" offsetY="-6" />
                 </EditBox>
-                <Button name="$(parent)SelectAll" inherits="ReturnToHouseFooterButtonTemplate" text="Select All">
+                <Button name="$(parent)SelectAll" inherits="ReturnToHouseFooterButtonTemplate" text="SI_RTH_DEBUG_SELECT_ALL">
                     <Dimensions x="100" />
                     <Anchor point="BOTTOMLEFT" relativePoint="BOTTOMLEFT" offsetX="10" offsetY="-8" />
                 </Button>
-                <Button name="$(parent)Refresh" inherits="ReturnToHouseFooterButtonTemplate" text="Refresh">
+                <Button name="$(parent)Refresh" inherits="ReturnToHouseFooterButtonTemplate" text="SI_RTH_DEBUG_REFRESH">
                     <Dimensions x="90" />
                     <Anchor point="LEFT" relativeTo="$(parent)SelectAll" relativePoint="RIGHT" offsetX="6" />
                 </Button>
-                <Button name="$(parent)Clear" inherits="ReturnToHouseFooterButtonTemplate" text="Clear Log">
+                <Button name="$(parent)Clear" inherits="ReturnToHouseFooterButtonTemplate" text="SI_RTH_DEBUG_CLEAR_LOG">
                     <Dimensions x="95" />
                     <Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT" offsetX="-10" offsetY="-8" />
                 </Button>

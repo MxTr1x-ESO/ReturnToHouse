@@ -10,13 +10,14 @@ ZIP_PATH="$OUT_DIR/ReturnToHouse-${VERSION}.zip"
 rm -rf "$STAGE_DIR" "$ZIP_PATH"
 mkdir -p "$STAGE_DIR"
 
-cp "$REPO_ROOT"/ReturnToHouse.txt \
+cp -r "$REPO_ROOT"/ReturnToHouse.txt \
    "$REPO_ROOT"/Bindings.xml \
    "$REPO_ROOT"/LICENSE \
    "$REPO_ROOT"/README.md \
    "$REPO_ROOT"/CHANGELOG.md \
    "$REPO_ROOT"/*.xml \
    "$REPO_ROOT"/*.lua \
+   "$REPO_ROOT"/lang \
    "$STAGE_DIR/"
 
 (

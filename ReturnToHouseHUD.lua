@@ -46,7 +46,7 @@ local function InitializeHUDButton(btn)
             RTH.DebugLog("HUD Share clicked (index=%s, target=%s)", tostring(idx), entry and RTH.GetEntryLabel(entry) or "nil")
             RTH.ShareHouseLink(entry)
         end)
-        RTH.AttachTooltip(btn.shareBtn, "Link in Chat")
+        RTH.AttachTooltip(btn.shareBtn, GetString(SI_RTH_TOOLTIP_LINK_IN_CHAT))
     end
 
     if btn.jumpInBtn then
@@ -56,7 +56,7 @@ local function InitializeHUDButton(btn)
             RTH.DebugLog("HUD JumpIn clicked (index=%s, target=%s)", tostring(idx), entry and RTH.GetEntryLabel(entry) or "nil")
             RTH.JumpToEntry(entry, false)
         end)
-        RTH.AttachTooltip(btn.jumpInBtn, "Travel Inside")
+        RTH.AttachTooltip(btn.jumpInBtn, GetString(SI_RTH_TOOLTIP_TRAVEL_INSIDE))
     end
 
     if btn.jumpOutBtn then
@@ -66,7 +66,7 @@ local function InitializeHUDButton(btn)
             RTH.DebugLog("HUD JumpOut clicked (index=%s, target=%s)", tostring(idx), entry and RTH.GetEntryLabel(entry) or "nil")
             RTH.JumpToEntry(entry, true)
         end)
-        RTH.AttachTooltip(btn.jumpOutBtn, "Travel Outside")
+        RTH.AttachTooltip(btn.jumpOutBtn, GetString(SI_RTH_TOOLTIP_TRAVEL_OUTSIDE))
     end
 
     RTH.AttachTooltip(btn, function()
@@ -81,11 +81,11 @@ local function EnsureHUDInitialized()
     if buttonPool or not ReturnToHouseHUD then return end
     local scrollChild = RTH.GetScrollChild(ReturnToHouseHUD)
     buttonPool = RTH.CreateRowPool("ReturnToHouseHUDButtonTemplate", scrollChild, ACTION_PREFIX, InitializeHUDButton)
-    RTH.InitializeHeaderTooltips(ReturnToHouseHUD, "Add Current House")
+    RTH.InitializeHeaderTooltips(ReturnToHouseHUD, GetString(SI_RTH_TOOLTIP_ADD_HOUSE))
 
     local editBtn = ReturnToHouseHUD:GetNamedChild("Edit")
     if editBtn then
-        RTH.AttachTooltip(editBtn, "Open House Editor")
+        RTH.AttachTooltip(editBtn, GetString(SI_RTH_TOOLTIP_OPEN_EDITOR))
     end
 end
 
@@ -199,7 +199,7 @@ function RTH.RebuildHUD()
     local totalSaved  = #RTH.sv.houses
 
     local emptyMsg = (totalSaved > 0)
-        and "All houses are hidden from the HUD."
+        and GetString(SI_RTH_ALL_HOUSES_HIDDEN)
         or  RTH.EMPTY_HOUSES_MESSAGE
     RTH.UpdateEmptyPlaceholder(ReturnToHouseHUD, emptyMsg, "ZoFontGame", count)
 

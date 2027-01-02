@@ -112,8 +112,8 @@ function RTH.InitializeEditRow(row)
         local entry = idx and RTH.sv.houses[idx]
         if not entry then return nil end
         return RTH.IsShownInHud(entry)
-            and "HUD Visibility: Shown (click to hide this house in HUD)"
-            or  "HUD Visibility: Hidden (click to show this house in HUD)"
+            and GetString(SI_RTH_TOOLTIP_HUD_SHOWN)
+            or  GetString(SI_RTH_TOOLTIP_HUD_HIDDEN)
     end)
 
     if row.slotBtn then
@@ -131,12 +131,12 @@ function RTH.InitializeEditRow(row)
             local nextSlot = RTH.GetNextAvailableBindingSlot(current)
             if current > 0 then
                 return nextSlot
-                    and string.format("Binding Slot %d (click for Slot %d)", current, nextSlot)
-                    or  string.format("Binding Slot %d (click to clear)", current)
+                    and string.format(GetString(SI_RTH_TOOLTIP_SLOT_NEXT), current, nextSlot)
+                    or  string.format(GetString(SI_RTH_TOOLTIP_SLOT_CLEAR), current)
             end
             return nextSlot
-                and string.format("Binding Slot: None (click to assign Slot %d)", nextSlot)
-                or  "Binding Slot: None (all slots assigned)"
+                and string.format(GetString(SI_RTH_TOOLTIP_SLOT_ASSIGN), nextSlot)
+                or  GetString(SI_RTH_TOOLTIP_SLOT_FULL)
         end)
     end
 
@@ -147,7 +147,7 @@ function RTH.InitializeEditRow(row)
                 RTH.ShareHouseLink(RTH.sv.houses[idx])
             end
         end)
-        RTH.AttachTooltip(row.shareBtn, "Link in Chat")
+        RTH.AttachTooltip(row.shareBtn, GetString(SI_RTH_TOOLTIP_LINK_IN_CHAT))
     end
 
     local function MoveRow(delta)
@@ -158,10 +158,10 @@ function RTH.InitializeEditRow(row)
     end
 
     row.moveUpBtn:SetHandler("OnClicked", function() MoveRow(-1) end)
-    RTH.AttachTooltip(row.moveUpBtn, "Move Up")
+    RTH.AttachTooltip(row.moveUpBtn, GetString(SI_RTH_TOOLTIP_MOVE_UP))
 
     row.moveDownBtn:SetHandler("OnClicked", function() MoveRow(1) end)
-    RTH.AttachTooltip(row.moveDownBtn, "Move Down")
+    RTH.AttachTooltip(row.moveDownBtn, GetString(SI_RTH_TOOLTIP_MOVE_DOWN))
 
     row.deleteBtn:SetHandler("OnClicked", function()
         local idx   = row.rowIndex
@@ -170,7 +170,7 @@ function RTH.InitializeEditRow(row)
         RTH.CommitEditWindowChanges()
         ZO_Dialogs_ShowDialog("RETURNTOHOUSE_CONFIRM_DELETE", { index = idx }, { mainTextParams = { RTH.GetEntryLabel(entry) } })
     end)
-    RTH.AttachTooltip(row.deleteBtn, "Remove House")
+    RTH.AttachTooltip(row.deleteBtn, GetString(SI_RTH_TOOLTIP_REMOVE_HOUSE))
 end
 
 --- Populates a single Edit window row from SavedVariables.
@@ -212,9 +212,9 @@ function RTH.RefreshEditRow(row, index, rowWidth)
         if RTH.IsOtherPlayerHouse(entry) then
             row.ownerLabel:SetText(entry.ownerName)
         elseif isOwnHouse then
-            row.ownerLabel:SetText("You")
+            row.ownerLabel:SetText(GetString(SI_RTH_OWNER_YOU))
         else
-            row.ownerLabel:SetText("Preview")
+            row.ownerLabel:SetText(GetString(SI_RTH_OWNER_PREVIEW))
         end
     end
 
@@ -228,7 +228,7 @@ function RTH.RefreshEditRow(row, index, rowWidth)
 
     if row.showInHudBtn then
         row.showInHudBtn:SetText("")
-        row.showInHudBtn:SetText(shownInHud and "Shown" or "Hidden")
+        row.showInHudBtn:SetText(shownInHud and GetString(SI_RTH_HUD_SHOWN) or GetString(SI_RTH_HUD_HIDDEN))
     end
 
     if row.slotBtn then

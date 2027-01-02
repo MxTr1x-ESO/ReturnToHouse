@@ -4,7 +4,7 @@
             <Dimensions x="1060" y="420" />
             <Anchor point="CENTER" relativeTo="GuiRoot" relativePoint="CENTER" />
             <OnInitialized>
-                self:GetNamedChild("Title"):SetText("Return to House Editor")
+                self:GetNamedChild("Title"):SetText(GetString(SI_RTH_EDITOR_TITLE))
                 local scroll = self:GetNamedChild("Scroll")
                 scroll:ClearAnchors()
                 scroll:SetAnchor(TOPLEFT, self, TOPLEFT, 8, 62)
@@ -31,15 +31,15 @@
                 </Button>
 
                 <!-- Column Headers (positioned dynamically above Row 1 cells) -->
-                <Label name="$(parent)HeaderName" inherits="ReturnToHouseEditHeaderLabelTemplate" text="NICKNAME" />
-                <Label name="$(parent)HeaderShare" inherits="ReturnToHouseEditHeaderLabelTemplate" text="LINK" />
-                <Label name="$(parent)HeaderHotkey" inherits="ReturnToHouseEditHeaderLabelTemplate" text="BINDING" />
-                <Label name="$(parent)HeaderSlot" inherits="ReturnToHouseEditHeaderLabelTemplate" text="SLOT" />
-                <Label name="$(parent)HeaderShowInHud" inherits="ReturnToHouseEditHeaderLabelTemplate" text="HUD" />
-                <Label name="$(parent)HeaderArrival" inherits="ReturnToHouseEditHeaderLabelTemplate" text="ARRIVE" />
-                <Label name="$(parent)HeaderOwner" inherits="ReturnToHouseEditHeaderLabelTemplate" text="OWNER" />
-                <Label name="$(parent)HeaderZone" inherits="ReturnToHouseEditHeaderLabelTemplate" text="ZONE" />
-                <Label name="$(parent)HeaderHouseName" inherits="ReturnToHouseEditHeaderLabelTemplate" text="HOUSE NAME" />
+                <Label name="$(parent)HeaderName" inherits="ReturnToHouseEditHeaderLabelTemplate" text="SI_RTH_HEADER_NICKNAME" />
+                <Label name="$(parent)HeaderShare" inherits="ReturnToHouseEditHeaderLabelTemplate" text="SI_RTH_HEADER_LINK" />
+                <Label name="$(parent)HeaderHotkey" inherits="ReturnToHouseEditHeaderLabelTemplate" text="SI_RTH_HEADER_BINDING" />
+                <Label name="$(parent)HeaderSlot" inherits="ReturnToHouseEditHeaderLabelTemplate" text="SI_RTH_HEADER_SLOT" />
+                <Label name="$(parent)HeaderShowInHud" inherits="ReturnToHouseEditHeaderLabelTemplate" text="SI_RTH_HEADER_HUD" />
+                <Label name="$(parent)HeaderArrival" inherits="ReturnToHouseEditHeaderLabelTemplate" text="SI_RTH_HEADER_ARRIVE" />
+                <Label name="$(parent)HeaderOwner" inherits="ReturnToHouseEditHeaderLabelTemplate" text="SI_RTH_HEADER_OWNER" />
+                <Label name="$(parent)HeaderZone" inherits="ReturnToHouseEditHeaderLabelTemplate" text="SI_RTH_HEADER_ZONE" />
+                <Label name="$(parent)HeaderHouseName" inherits="ReturnToHouseEditHeaderLabelTemplate" text="SI_RTH_HEADER_HOUSE_NAME" />
             </Controls>
         </TopLevelControl>
     </Controls>

@@ -1,5 +1,5 @@
 local RTH = ReturnToHouse
-RTH.EMPTY_HOUSES_MESSAGE = "No houses added yet.\nEnter a house and click +\nor run /rth add."
+RTH.EMPTY_HOUSES_MESSAGE = GetString(SI_RTH_EMPTY_HOUSES)
 local MOVEMENT_CLOSE_EVENT = "ReturnToHouse_MovementClose"
 
 --- Prints a prefixed chat message in the given hex color and mirrors it to Diagnostics when open.
@@ -268,16 +268,16 @@ function RTH.InitializeHeaderTooltips(window, addTooltip)
             local closeBtn  = win:GetNamedChild("Close")
 
             if addBtn then
-                RTH.AttachTooltip(addBtn, addTooltip or "Add Current House")
+                RTH.AttachTooltip(addBtn, addTooltip or GetString(SI_RTH_TOOLTIP_ADD_HOUSE))
             end
             if editBtn then
-                RTH.AttachTooltip(editBtn, "Open House Editor")
+                RTH.AttachTooltip(editBtn, GetString(SI_RTH_TOOLTIP_OPEN_EDITOR))
             end
             if configBtn then
-                RTH.AttachTooltip(configBtn, "Open Settings")
+                RTH.AttachTooltip(configBtn, GetString(SI_RTH_TOOLTIP_OPEN_SETTINGS))
             end
             if closeBtn then
-                RTH.AttachTooltip(closeBtn, "Close Window")
+                RTH.AttachTooltip(closeBtn, GetString(SI_RTH_TOOLTIP_CLOSE_WINDOW))
             end
         end
     end

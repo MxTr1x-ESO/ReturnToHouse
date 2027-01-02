@@ -3,14 +3,14 @@ local RTH = ReturnToHouse
 local SUBCOMMANDS = { "add", "editor", "settings", "debug", "help" }
 
 local function PrintSlashHelp()
-    RTH.Log("FFD700", "Available slash commands:")
-    d("  |cFFD700/rth|r (or |cFFD700/returntohouse|r) — Toggle RtH HUD window visibility")
-    d("  |cFFD700/rth <nickname>|r — Teleport directly to the matching saved house")
-    d("  |cFFD700/rth add|r — Add the current house to your list")
-    d("  |cFFD700/rth editor|r — Open or close the RtH Editor window")
-    d("  |cFFD700/rth settings|r — Open the RtH settings panel")
-    d("  |cFFD700/rth debug|r — Open the copy-pasteable RtH Debug window")
-    d("  |cFFD700/rth help|r — Show this command list")
+    RTH.Log("FFD700", GetString(SI_RTH_HELP_HEADER))
+    d(GetString(SI_RTH_HELP_TOGGLE))
+    d(GetString(SI_RTH_HELP_NICKNAME))
+    d(GetString(SI_RTH_HELP_ADD))
+    d(GetString(SI_RTH_HELP_EDITOR))
+    d(GetString(SI_RTH_HELP_SETTINGS))
+    d(GetString(SI_RTH_HELP_DEBUG))
+    d(GetString(SI_RTH_HELP_HELP))
 end
 
 local function HandleSlashCommand(arg)
@@ -39,7 +39,7 @@ local function HandleSlashCommand(arg)
         if match then
             RTH.JumpToEntry(match)
         else
-            RTH.Log("FF4444", "No saved house matches \"%s\".", trimmed)
+            RTH.Log("FF4444", GetString(SI_RTH_ERR_NO_HOUSE_MATCH), trimmed)
         end
     end
 end
@@ -83,7 +83,7 @@ local function RegisterWithLibSlashCommander()
     local LSC = LibSlashCommander
     if not LSC or not LSC.Register then return false end
 
-    local cmd = LSC:Register({ "/rth", "/returntohouse" }, HandleSlashCommand, "Return to House commands and quick house teleport")
+    local cmd = LSC:Register({ "/rth", "/returntohouse" }, HandleSlashCommand, GetString(SI_RTH_LSC_DESCRIPTION))
     if not cmd then return false end
 
     if LSC.AutoCompleteProvider and cmd.SetAutoComplete then

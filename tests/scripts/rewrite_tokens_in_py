@@ -1,0 +1,33 @@
+python3 - << 'PY'
+def rewrite_tokens(path, pairs):
+    with open(path, "r", encoding="utf-8") as f:
+        text = f.read()
+    for src, dst in pairs:
+        assert src in text, f"Missing '{src}' in {path}"
+        text = text.replace(src, dst)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    print(f"Updated {path}")
+
+rewrite_tokens("Bindings.xml", [
+    ("RETURNTOHOUSE_HOTKEY_", "RETURNTOHOUSE_BINDING_"),
+    ("ReturnToHouse_JumpToHotkeySlot", "ReturnToHouse_JumpToBindingSlot"),
+])
+
+rewrite_tokens("ReturnToHouseBindings.lua", [
+    ("MAX_HOTKEY_SLOTS", "MAX_BINDING_SLOTS"),
+    ("RETURNTOHOUSE_HOTKEY_", "RETURNTOHOUSE_BINDING_"),
+    ("hotkeySlot", "bindingSlot"),
+    ("hotkey slot", "binding slot"),
+    ("GetAssignedHotkeySlots", "GetAssignedBindingSlots"),
+    ("GetEntryForHotkeySlot", "GetEntryForBindingSlot"),
+    ("GetNextAvailableHotkeySlot", "GetNextAvailableBindingSlot"),
+    ("CycleEntryHotkeySlot", "CycleEntryBindingSlot"),
+    ("GetHotkeySlotBindingText", "GetBindingSlotText"),
+    ("GetEntryHotkeyBadge", "GetEntryBindingBadge"),
+    ("RefreshKeybindingNames", "RefreshBindingNames"),
+    ("ReturnToHouse_JumpToHotkeySlot", "ReturnToHouse_JumpToBindingSlot"),
+    ("Hotkey Slot", "Binding Slot"),
+    ("DiagLog", "DebugLog"),
+])
+PY
